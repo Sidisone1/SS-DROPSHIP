@@ -1,6 +1,9 @@
 import { traducteur } from '@ss-dropship/i18n';
+import Link from 'next/link';
+import { GrilleProduits, ListeCategories } from '../composants/Catalogue';
 import { EnTete } from '../composants/EnTete';
 import { Icone } from '../composants/Icone';
+import { lireCategories, rechercherProduits } from '../lib/donnees-catalogue';
 
 const MODES = [
   { cle: 'directe', icone: 'link' },
@@ -8,16 +11,11 @@ const MODES = [
   { cle: 'negociation', icone: 'deal' },
 ] as const;
 
-const CATEGORIES = [
-  { icone: 'mobile', libelle: 'Téléphones' },
-  { icone: 'laptop', libelle: 'Informatique' },
-  { icone: 'game', libelle: 'Jeux vidéo' },
-  { icone: 'wifi', libelle: 'Réseau' },
-  { icone: 'cpu', libelle: 'Électronique' },
-] as const;
-
-export default function Accueil() {
+/** Accueil (US-CAT-01) : catégories et produits mis en avant viennent du back-office ; une catégorie vide n'apparaît pas. */
+export default async function Accueil() {
   const t = traducteur('fr');
+  const [categories, produits] = await Promise.all([lireCategories(), rechercherProduits(new URLSearchParams())]);
+  const aLaUne = (produits ?? []).filter((p) => p.misEnAvant).slice(0, 8);
   return (
     <>
       <EnTete t={t} />
@@ -37,6 +35,20 @@ export default function Accueil() {
           </search>
         </section>
 
+        {categories?.length ? (
+          <section aria-labelledby="titre-categories">
+            <h2 id="titre-categories">{t('catalogue.categories.titre')}</h2>
+            <ListeCategories categories={categories} />
+          </section>
+        ) : null}
+
+        {aLaUne.length ? (
+          <section aria-labelledby="titre-une">
+            <h2 id="titre-une">{t('catalogue.misEnAvant.titre')}</h2>
+            <GrilleProduits produits={aLaUne} />
+          </section>
+        ) : null}
+
         <section aria-labelledby="titre-modes">
           <h2 id="titre-modes">{t('accueil.modes.titre')}</h2>
           <div className="grille-modes">
@@ -49,21 +61,10 @@ export default function Accueil() {
             ))}
           </div>
         </section>
-
-        <section aria-label="Catégories">
-          <ul className="categories">
-            {CATEGORIES.map((c) => (
-              <li key={c.icone} className="categorie">
-                <Icone nom={c.icone} libelle="" taille={40} />
-                <span>{c.libelle}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
       </main>
-      <a className="chat-flottant" href="/support" aria-label={t('chat.ouvrir')}>
+      <Link className="chat-flottant" href="/support" aria-label={t('chat.ouvrir')}>
         <Icone nom="chat" libelle="" taille={36} />
-      </a>
+      </Link>
     </>
   );
 }

@@ -104,6 +104,9 @@ const capture = (p, nom) => p.screenshot({ path: `${process.env.CAPTURES ?? '.'}
   const apres = await (await fetch(`${API}/produits`)).json();
   if (apres.elements.length !== 0) throw new Error('produit masqué encore visible');
   ok('produit masqué → plus visible côté client');
+  await p.click('tr:has-text("Routeur Wi-Fi 6 AX3000") >> button:has-text("Valider")');
+  await p.locator('tr:has-text("Routeur Wi-Fi 6 AX3000") td:nth-child(5) .badge-valide').waitFor();
+  ok('produit revalidé → de nouveau visible (pour le parcours du site)');
   await b.close();
 })().catch((e) => {
   console.error('✗', e.message);
