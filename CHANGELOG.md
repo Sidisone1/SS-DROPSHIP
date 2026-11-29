@@ -1,5 +1,14 @@
 # Historique des mises à jour
 
+## 2026-11-29 — Sprint S2 : écrans du back-office pour le catalogue (US-CAT-06)
+- Module « Catalogue » branché dans le menu du back-office (rôle admin) : onglets Produits, Fournisseurs, Catégories ; listes filtrables par état, recherche de produit, création, pages de modification, boutons Valider / Masquer / Renvoyer en validation limités aux transitions permises (`TRANSITIONS_VALIDATION`).
+- Création de produit bloquée tant qu'il n'existe ni catégorie ni fournisseur ; refus « Validez d’abord le fournisseur » affiché ; coordonnées internes signalées comme jamais visibles du client.
+- Nouveau cadre commun (`composants/CadreAdmin.tsx`) et contrôle d'accès par rôle (`lib/acces.ts`) ; textes dans `packages/i18n` (clés `admin.catalogue.*`, `validation.*`).
+- API : lecture admin d'un produit et d'un fournisseur par identifiant (`GET /admin/catalogue/produits/{id}`, `…/fournisseurs/{id}`), documentées dans OpenAPI et testées.
+- Tests : 10 nouveaux tests du back-office (conversion des formulaires, boutons d'état, contrôle du rôle sur chaque page). Un défaut corrigé grâce à eux : doublons de catégories non retirés selon la casse.
+- Parcours navigateur réel `tools/e2e/parcours-s2-catalogue.cjs` (12 étapes, base PGlite + API + back-office) : réussi ; captures dans `docs/captures/S2/`.
+
+
 ## 2026-11-29 — Sprint S2 : gestion du catalogue par l'administrateur (US-CAT-06)
 - API `admin/catalogue` (rôle admin, double authentification) : catégories (liste, création, modification), fournisseurs et produits (liste filtrable par état, création, modification partielle, changement d'état). Pas de suppression : on masque.
 - Fournisseurs et produits sont **toujours créés « à valider »**, même si un autre état est envoyé. Un produit ne peut être validé que si son fournisseur l'est (`fournisseur_non_valide`). Transitions permises codées une seule fois dans `packages/types` (`TRANSITIONS_VALIDATION`, `produitValidable`) — D-028.

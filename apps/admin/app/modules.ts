@@ -5,9 +5,19 @@ export interface ModuleAdmin {
   description: string;
   roles: readonly string[];
   sprint: string;
+  /** Page du module, quand il est branché. */
+  lien?: string;
 }
 
 export const MODULES: readonly ModuleAdmin[] = [
+  {
+    cle: 'catalogue',
+    titre: 'Catalogue',
+    description: 'Produits, fournisseurs, catégories',
+    roles: ['admin'],
+    sprint: 'S2',
+    lien: '/catalogue',
+  },
   {
     cle: 'demandes',
     titre: 'Demandes et devis',

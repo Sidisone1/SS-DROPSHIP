@@ -205,6 +205,11 @@ export class CatalogueAdminController {
     return fournisseur;
   }
 
+  @Get('fournisseurs/:id')
+  async lireFournisseur(@Param('id') id: string) {
+    return this.fournisseurExiste(id);
+  }
+
   @Patch('fournisseurs/:id')
   async modifierFournisseur(
     @Param('id') id: string,
@@ -270,6 +275,13 @@ export class CatalogueAdminController {
     const sortie = exposerProduitAdmin(produit);
     await this.journaliser(admin, 'catalogue.produit.creation', 'Produit', produit.id, undefined, sortie);
     return sortie;
+  }
+
+  @Get('produits/:id')
+  async lireProduit(@Param('id') id: string) {
+    const p = await this.prisma.produit.findUnique({ where: { id } });
+    if (!p) throw introuvable('Produit introuvable.');
+    return exposerProduitAdmin(p);
   }
 
   @Patch('produits/:id')

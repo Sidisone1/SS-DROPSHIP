@@ -175,6 +175,12 @@ describe('catalogue : gestion admin puis lecture client', () => {
     ).body;
     produitId = p.id;
     expect(p).toMatchObject({ etat: 'a_valider', prixIndicatif: 45_000, devise: 'XOF' });
+    expect((await http.get(`/v1/admin/catalogue/produits/${produitId}`).set(admin).expect(200)).body.titre).toBe(
+      'Routeur Wi-Fi 6',
+    );
+    await http.get('/v1/admin/catalogue/produits/inconnu').set(admin).expect(404);
+    const f = (await http.get(`/v1/admin/catalogue/fournisseurs/${fournisseurId}`).set(admin).expect(200)).body;
+    expect(f.contactInterne).toEqual({ whatsapp: '+86 000 0000' });
   });
 
   it('rien n’est visible côté client tant que rien n’est validé', async () => {
