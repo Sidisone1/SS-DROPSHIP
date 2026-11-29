@@ -1,5 +1,14 @@
 # Historique des mises à jour
 
+## 2026-11-29 — Sprint S2 : catalogue sur le site client (US-CAT-01 à 04)
+- Accueil : les catégories et les produits « à la une » viennent désormais du back-office (fin de la liste de catégories codée en dur) ; une catégorie sans produit visible n'apparaît pas ; API injoignable → rien d'inventé.
+- `/recherche` : recherche par nom, filtres catégorie et prix (entiers, min ≤ max) ; un lien Alibaba, 1688 ou Trendyol collé est reconnu par la règle partagée `validerLienProduit` et annonce la commande directe à venir (S3), un autre site est refusé avec un message.
+- `/produits/[id]` : prix indicatif en FCFA avec la mention « Prix indicatif, confirmé par devis » (absente quand il n'y a pas de prix : « Prix sur devis »), origine en clair, délai estimé ou « communiqué dans le devis », fournisseur validé, variantes.
+- Favoris : cœur en formulaire serveur (fonctionne sans JavaScript), page `/favoris`, lien dans l'en-tête ; sans session, passage par la connexion puis **retour automatique sur le produit** (paramètre `suite` ajouté à la connexion, chemins internes uniquement).
+- Visuel produit : image https si fournie, sinon l'icône Bogolan de la catégorie (aucune photo inventée). Bouton favori en texte bleu nuit (règle de contraste rouge/blanc de la charte). En-tête ajusté pour tenir sur un écran de 390 px.
+- Tests : 9 nouveaux tests du site (règles pures et pages avec API simulée, y compris panne) ; test de l'accueil mis à jour. Parcours navigateur réel `tools/e2e/parcours-s2-site.cjs` (11 étapes, mobile) réussi après `parcours-s2-catalogue.cjs` (13 étapes) ; 9 captures dans `docs/captures/S2/`.
+
+
 ## 2026-11-29 — Sprint S2 : écrans du back-office pour le catalogue (US-CAT-06)
 - Module « Catalogue » branché dans le menu du back-office (rôle admin) : onglets Produits, Fournisseurs, Catégories ; listes filtrables par état, recherche de produit, création, pages de modification, boutons Valider / Masquer / Renvoyer en validation limités aux transitions permises (`TRANSITIONS_VALIDATION`).
 - Création de produit bloquée tant qu'il n'existe ni catégorie ni fournisseur ; refus « Validez d’abord le fournisseur » affiché ; coordonnées internes signalées comme jamais visibles du client.

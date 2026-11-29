@@ -2,16 +2,17 @@ import { traducteur } from '@ss-dropship/i18n';
 import Link from 'next/link';
 import { EnTete } from '../../composants/EnTete';
 import { Formulaire } from '../../composants/Formulaire';
+import { cheminSur } from '../../lib/formulaire';
 import { connecter } from '../actions';
 
 /** Connexion (US-AUT-03). */
 export default async function Connexion({
   searchParams,
 }: {
-  searchParams: Promise<{ verifie?: string; reinitialise?: string; expire?: string }>;
+  searchParams: Promise<{ verifie?: string; reinitialise?: string; expire?: string; suite?: string }>;
 }) {
   const t = traducteur('fr');
-  const { verifie, reinitialise, expire } = await searchParams;
+  const { verifie, reinitialise, expire, suite } = await searchParams;
   const info = verifie
     ? t('auth.verification.ok')
     : reinitialise
@@ -30,6 +31,7 @@ export default async function Connexion({
           </p>
         ) : null}
         <Formulaire action={connecter} bouton={t('auth.bouton.connexion')}>
+          <input type="hidden" name="suite" value={cheminSur(suite)} />
           <label>
             {t('auth.champ.identifiant')}
             <input name="identifiant" autoComplete="username" required />

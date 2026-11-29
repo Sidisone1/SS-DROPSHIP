@@ -274,3 +274,190 @@ h3 {
   margin: 0;
   font-weight: 700;
 }
+
+/* Catalogue (US-CAT-01 à 04) */
+section + section {
+  margin-top: var(--ss-espace-xxl);
+}
+.categorie {
+  color: inherit;
+  text-decoration: none;
+}
+.categorie[aria-current="page"] {
+  border-color: var(--ss-bleu);
+  outline: 2px solid var(--ss-bleu);
+}
+.grille-produits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--ss-espace-l);
+  margin-top: var(--ss-espace-l);
+}
+.carte-produit {
+  background: var(--ss-blanc);
+  border-radius: var(--ss-rayon-l);
+  padding: var(--ss-espace-l);
+  box-shadow: var(--ss-ombre-carte);
+  display: grid;
+  gap: var(--ss-espace-xs);
+  align-content: start;
+}
+.carte-produit-lien {
+  color: inherit;
+  text-decoration: none;
+}
+.carte-produit h3 {
+  margin: var(--ss-espace-s) 0 0;
+  font-size: 16px;
+}
+.carte-produit p {
+  margin: 0;
+}
+.visuel-produit {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--ss-role-fondSecondaire);
+  border-radius: var(--ss-rayon-m);
+  overflow: hidden;
+}
+.visuel-produit img[src^="http"] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.prix {
+  font-weight: 700;
+  color: var(--ss-nuit);
+}
+.prix.grand {
+  font-size: 28px;
+  margin: var(--ss-espace-s) 0 0;
+}
+.mention-prix {
+  font-size: 13px;
+  color: var(--ss-role-texteSecondaire);
+}
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ss-espace-l);
+  align-items: end;
+  margin-top: var(--ss-espace-l);
+}
+.filtres label {
+  display: grid;
+  gap: var(--ss-espace-xs);
+  font-weight: 500;
+}
+.filtres input,
+.filtres select {
+  font: inherit;
+  padding: var(--ss-espace-s) var(--ss-espace-m);
+  border: 1px solid var(--ss-bordure);
+  border-radius: var(--ss-rayon-s);
+  background: var(--ss-blanc);
+  min-width: 140px;
+}
+.carte-lien {
+  margin-top: var(--ss-espace-l);
+}
+.fiche {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) 1.2fr;
+  gap: var(--ss-espace-xxl);
+  align-items: start;
+}
+.fiche-infos h1 {
+  margin: var(--ss-espace-xs) 0 0;
+}
+.variantes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ss-espace-s);
+  list-style: none;
+  padding: 0;
+}
+.variantes li {
+  border: 1px solid var(--ss-bordure);
+  border-radius: var(--ss-rayon-pilule);
+  padding: var(--ss-espace-xs) var(--ss-espace-m);
+  background: var(--ss-blanc);
+}
+.details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--ss-espace-s) var(--ss-espace-l);
+  margin: var(--ss-espace-l) 0;
+}
+.details dt {
+  color: var(--ss-role-texteSecondaire);
+}
+.details dd {
+  margin: 0;
+  font-weight: 500;
+}
+.bouton-favori {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ss-espace-s);
+  font: inherit;
+  font-weight: 700;
+  padding: var(--ss-espace-s) var(--ss-espace-l);
+  border-radius: var(--ss-rayon-pilule);
+  border: 2px solid var(--ss-rouge);
+  background: var(--ss-blanc);
+  /* Texte bleu nuit : blanc/rouge réservé au grand texte gras (contraste 4,25:1, charte). */
+  color: var(--ss-nuit);
+  cursor: pointer;
+}
+.bouton-favori.actif {
+  background: var(--ss-surface);
+  border-width: 3px;
+}
+.favori {
+  display: grid;
+  gap: var(--ss-espace-s);
+  align-content: start;
+}
+.en-tete-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ss-espace-m);
+}
+.lien-favoris {
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .fiche {
+    grid-template-columns: 1fr;
+    gap: var(--ss-espace-l);
+  }
+  .fiche .visuel-produit {
+    aspect-ratio: 16 / 9;
+  }
+}
+/* Petits écrans connectés : logo, lien Favoris et bouton Compte tiennent sur une ligne. */
+@media (max-width: 420px) {
+  .en-tete {
+    gap: var(--ss-espace-s);
+    padding-left: var(--ss-espace-m);
+    padding-right: var(--ss-espace-m);
+  }
+  .logo {
+    font-size: 18px;
+  }
+  .en-tete-actions {
+    gap: var(--ss-espace-s);
+  }
+  .lien-favoris {
+    font-size: 13px;
+  }
+  .en-tete-actions .bouton {
+    padding: var(--ss-espace-xs) var(--ss-espace-m);
+    font-size: 13px;
+  }
+}

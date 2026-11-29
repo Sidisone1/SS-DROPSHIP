@@ -19,7 +19,11 @@ const { default: Inscription } = await import('../app/inscription/page');
 
 describe('site client', () => {
   it("l'accueil présente les trois modes de commande (D-006) et le chat flottant", async () => {
-    const html = renderToStaticMarkup(<Accueil />);
+    // API injoignable : l'accueil reste utilisable, sans catégorie ni produit inventés.
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('hors ligne')));
+    const html = renderToStaticMarkup(await Accueil());
+    vi.unstubAllGlobals();
+    expect(html).not.toContain('Catégories');
     expect(html).toContain('Commande directe');
     expect(html).toContain('Recherche de produit');
     expect(html).toContain('Recherche avec négociation');

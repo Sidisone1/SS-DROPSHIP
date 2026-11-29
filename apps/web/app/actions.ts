@@ -3,7 +3,7 @@
 import { redirect } from 'next/navigation';
 import { validerInscription } from '@ss-dropship/types';
 import { appelerApi, type ErreurApi } from '../lib/api';
-import { type EtatFormulaire, etatDepuisErreur, texte } from '../lib/formulaire';
+import { cheminSur, type EtatFormulaire, etatDepuisErreur, texte } from '../lib/formulaire';
 import { effacerJetons, enregistrerJetons, lireJetons } from '../lib/session';
 
 interface Jetons {
@@ -77,7 +77,8 @@ export async function connecter(_: EtatFormulaire, f: FormData): Promise<EtatFor
   }
   if (!r.ok) return etatDepuisErreur(r.donnees);
   await enregistrerJetons(r.donnees);
-  redirect('/compte');
+  // Retour à la page d'origine (ex. un produit mis en favori avant connexion), chemin interne uniquement.
+  redirect(cheminSur(texte(f, 'suite')));
 }
 
 /** US-AUT-04 */

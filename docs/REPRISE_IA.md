@@ -18,7 +18,7 @@ Produits : site client, application mobile, back-office, API.
 | 1 — Arbitrages et backlog MVP | Fait; backlog validé D-025 |
 | S0 — Socle technique | Fait sauf hébergement/observabilité (au choix du propriétaire) |
 | S1 — Comptes, sessions, parrainage | Implémenté; tests historiques du dépôt |
-| S2 — Catalogue | En cours : lecture client et favoris ([PR #15](https://github.com/Sidisone1/SS-DROPSHIP/pull/15)) ; API admin US-CAT-06 avec audit ([PR #16](https://github.com/Sidisone1/SS-DROPSHIP/pull/16), D-028) ; écrans du back-office (branche `feat/s2-catalogue-admin-ecrans`, captures `docs/captures/S2/`). Reste : écrans du site et mobile |
+| S2 — Catalogue | En cours : lecture client et favoris ([PR #15](https://github.com/Sidisone1/SS-DROPSHIP/pull/15)) ; API admin US-CAT-06 avec audit ([PR #16](https://github.com/Sidisone1/SS-DROPSHIP/pull/16), D-028) ; écrans du back-office ([PR #17](https://github.com/Sidisone1/SS-DROPSHIP/pull/17)) ; écrans du site : accueil, recherche, fiche, favoris (branche `feat/s2-catalogue-site`). Captures `docs/captures/S2/`. Reste : mobile |
 | Benchmark concurrents | [Comparatif et écarts produit](market-research/COMPETITORS_AND_PRODUCT_GAPS.md) ajouté le 28/11/2026 |
 | S3 à S12 | À faire |
 
@@ -53,7 +53,7 @@ pnpm --filter @ss-dropship/mobile start
 La CI GitHub Actions exécute lint, typecheck, tests et build à chaque PR.
 
 ## 5. Prochaines priorités de réalisation
-1. Terminer S2 : API faite (lecture, favoris, CRUD admin `/admin/catalogue/*` avec audit). Écrans du back-office faits (`apps/admin/app/catalogue`). Reste : écrans du site (accueil, recherche, fiche, favoris), branchement mobile, réconciliation des types D-028.
+1. Terminer S2 : API faite (lecture, favoris, CRUD admin `/admin/catalogue/*` avec audit). Écrans du back-office et du site faits. Reste : branchement de l'application mobile (catalogue, fiche, favoris + écrans de connexion), réconciliation des types D-028, US-CAT-05 (annuaire fournisseurs, Should) et US-CAT-07 (recherche par photo, Could).
    Environnement sans accès à binaries.prisma.sh : `PRISMA_SCHEMA_ENGINE_BINARY=/bin/true pnpm turbo run typecheck test build --env-mode=loose`.
 2. Continuer S3–S4 : demandes directes / recherche / négociation, devis détaillés et frais visibles.
 3. S5–S6 : panier, wallet et paiements; aucun crédit sans webhook signé et aucun prestataire à annoncer avant contrat.
