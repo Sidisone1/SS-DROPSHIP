@@ -147,3 +147,27 @@ function normaliser(texte: string): string {
     .toLocaleLowerCase('fr')
     .trim();
 }
+
+// ─── Validation back-office (US-CAT-06) ─────────────────────────────────────
+/** États de validation d'un produit ou d'un fournisseur, identiques à l'enum Prisma `EtatValidation`. */
+export const ETATS_VALIDATION = ['a_valider', 'valide', 'masque'] as const;
+export type EtatValidation = (typeof ETATS_VALIDATION)[number];
+
+/**
+ * Changements d'état permis par l'administrateur. Rien n'est visible côté client sans passer par « à valider »
+ * puis « validé » ; un élément masqué peut être revalidé ou renvoyé en validation.
+ */
+export const TRANSITIONS_VALIDATION: Readonly<Record<EtatValidation, readonly EtatValidation[]>> = {
+  a_valider: ['valide', 'masque'],
+  valide: ['masque', 'a_valider'],
+  masque: ['valide', 'a_valider'],
+};
+
+export function transitionValidationAutorisee(de: EtatValidation, vers: EtatValidation): boolean {
+  return TRANSITIONS_VALIDATION[de].includes(vers);
+}
+
+/** Un produit ne peut être validé que si son fournisseur est validé (sinon il resterait invisible sans le dire). */
+export function produitValidable(etatFournisseur: EtatValidation | null): boolean {
+  return etatFournisseur === 'valide';
+}

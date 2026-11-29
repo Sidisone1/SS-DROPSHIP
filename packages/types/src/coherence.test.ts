@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { ETATS_COMMANDE, ETATS_PAIEMENT, ETATS_COLIS, OPTIONS_ENTREPOT } from './index.ts';
+import { ETATS_COMMANDE, ETATS_PAIEMENT, ETATS_COLIS, ETATS_VALIDATION, OPTIONS_ENTREPOT } from './index.ts';
 
 const lire = (chemin: string) => readFileSync(fileURLToPath(new URL(chemin, import.meta.url)), 'utf8');
 const prisma = lire('../../../services/api/prisma/schema.prisma');
@@ -41,6 +41,11 @@ test('états de paiement identiques : TypeScript = Prisma', () => {
 test('états de colis identiques : TypeScript = Prisma = OpenAPI', () => {
   assert.deepEqual(enumPrisma('EtatColis'), [...ETATS_COLIS]);
   assert.deepEqual(enumOpenApi('EtatColis'), [...ETATS_COLIS]);
+});
+
+test('états de validation catalogue identiques : TypeScript = Prisma = OpenAPI', () => {
+  assert.deepEqual(enumPrisma('EtatValidation'), [...ETATS_VALIDATION]);
+  assert.deepEqual(enumOpenApi('EtatValidation'), [...ETATS_VALIDATION]);
 });
 
 test('les options V2 insérées en base sont celles des contrats, toutes indisponibles', () => {
