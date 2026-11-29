@@ -1045,6 +1045,14 @@ paths:
         '201': { description: Fournisseur créé à l'état a_valider. }
         '403': { $ref: '#/components/responses/Interdit' }
   /admin/catalogue/fournisseurs/{id}:
+    get:
+      tags: [admin]
+      operationId: adminLireFournisseur
+      summary: Lire un fournisseur, coordonnées internes comprises
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200': { description: Fournisseur. }
+        '404': { $ref: '#/components/responses/Introuvable' }
     patch:
       tags: [admin]
       operationId: adminModifierFournisseur
@@ -1092,6 +1100,14 @@ paths:
         '404': { $ref: '#/components/responses/Introuvable' }
         '422': { description: donnees_invalides }
   /admin/catalogue/produits/{id}:
+    get:
+      tags: [admin]
+      operationId: adminLireProduit
+      summary: Lire un produit quel que soit son état
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200': { description: Produit. }
+        '404': { $ref: '#/components/responses/Introuvable' }
     patch:
       tags: [admin]
       operationId: adminModifierProduit

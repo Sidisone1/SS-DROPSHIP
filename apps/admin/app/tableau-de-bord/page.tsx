@@ -1,4 +1,5 @@
 import { traducteur } from '@ss-dropship/i18n';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { appelerApi } from '../../lib/api';
 import { jetonAcces } from '../../lib/session';
@@ -20,9 +21,17 @@ export default async function TableauDeBord() {
       <aside className="menu">
         <strong>SS DROPSHIP</strong>
         <nav>
-          {visibles.map((m) => (
-            <span key={m.cle}>{m.titre}</span>
-          ))}
+          {visibles.map((m) =>
+            m.lien ? (
+              <Link key={m.cle} href={m.lien}>
+                {m.titre}
+              </Link>
+            ) : (
+              <span key={m.cle} className="module-inactif">
+                {m.titre}
+              </span>
+            ),
+          )}
         </nav>
         <p className="note-menu">
           {moi.donnees.nom} · {roles.join(', ')}
