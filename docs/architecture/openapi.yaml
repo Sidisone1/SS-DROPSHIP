@@ -992,6 +992,130 @@ paths:
         '204': { description: Compte suspendu. }
         '403': { $ref: '#/components/responses/Interdit' }
         '404': { $ref: '#/components/responses/Introuvable' }
+  /admin/catalogue/categories:
+    get:
+      tags: [admin]
+      operationId: adminListerCategories
+      summary: Toutes les catégories avec leur nombre de produits (US-CAT-06) — rôle admin
+      responses:
+        '200': { description: Catégories. }
+        '403': { $ref: '#/components/responses/Interdit' }
+    post:
+      tags: [admin]
+      operationId: adminCreerCategorie
+      summary: Créer une catégorie, avec audit
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CategorieAdmin' } } }
+      responses:
+        '201': { description: Catégorie créée. }
+        '403': { $ref: '#/components/responses/Interdit' }
+        '409': { description: slug_existant }
+  /admin/catalogue/categories/{id}:
+    patch:
+      tags: [admin]
+      operationId: adminModifierCategorie
+      summary: Modifier une catégorie (champs partiels), avec audit
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CategorieAdmin' } } }
+      responses:
+        '200': { description: Catégorie modifiée. }
+        '404': { $ref: '#/components/responses/Introuvable' }
+        '409': { description: slug_existant }
+  /admin/catalogue/fournisseurs:
+    get:
+      tags: [admin]
+      operationId: adminListerFournisseurs
+      summary: Tous les fournisseurs, coordonnées internes comprises — rôle admin
+      parameters:
+        - { name: etat, in: query, schema: { $ref: '#/components/schemas/EtatValidation' } }
+      responses:
+        '200': { description: Fournisseurs. }
+        '403': { $ref: '#/components/responses/Interdit' }
+    post:
+      tags: [admin]
+      operationId: adminCreerFournisseur
+      summary: Créer un fournisseur, toujours « à valider », avec audit
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/FournisseurAdmin' } } }
+      responses:
+        '201': { description: Fournisseur créé à l'état a_valider. }
+        '403': { $ref: '#/components/responses/Interdit' }
+  /admin/catalogue/fournisseurs/{id}:
+    patch:
+      tags: [admin]
+      operationId: adminModifierFournisseur
+      summary: Modifier un fournisseur (champs partiels, état inchangé), avec audit
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/FournisseurAdmin' } } }
+      responses:
+        '200': { description: Fournisseur modifié. }
+        '404': { $ref: '#/components/responses/Introuvable' }
+  /admin/catalogue/fournisseurs/{id}/etat:
+    post:
+      tags: [admin]
+      operationId: adminChangerEtatFournisseur
+      summary: Valider, masquer ou renvoyer en validation un fournisseur, avec audit
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ChangementEtatValidation' } } }
+      responses:
+        '201': { description: État changé. }
+        '404': { $ref: '#/components/responses/Introuvable' }
+        '409': { description: transition_interdite }
+  /admin/catalogue/produits:
+    get:
+      tags: [admin]
+      operationId: adminListerProduits
+      summary: Tous les produits, quel que soit leur état — rôle admin
+      parameters:
+        - { name: etat, in: query, schema: { $ref: '#/components/schemas/EtatValidation' } }
+        - { name: q, in: query, schema: { type: string } }
+      responses:
+        '200': { description: 100 produits au plus. }
+        '403': { $ref: '#/components/responses/Interdit' }
+    post:
+      tags: [admin]
+      operationId: adminCreerProduit
+      summary: Créer un produit, toujours « à valider », avec audit
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ProduitAdmin' } } }
+      responses:
+        '201': { description: Produit créé à l'état a_valider. }
+        '404': { $ref: '#/components/responses/Introuvable' }
+        '422': { description: donnees_invalides }
+  /admin/catalogue/produits/{id}:
+    patch:
+      tags: [admin]
+      operationId: adminModifierProduit
+      summary: Modifier un produit (champs partiels, état inchangé), avec audit
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ProduitAdmin' } } }
+      responses:
+        '200': { description: Produit modifié. }
+        '404': { $ref: '#/components/responses/Introuvable' }
+  /admin/catalogue/produits/{id}/etat:
+    post:
+      tags: [admin]
+      operationId: adminChangerEtatProduit
+      summary: Valider, masquer ou renvoyer en validation un produit ; validation impossible si le fournisseur n'est pas validé
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ChangementEtatValidation' } } }
+      responses:
+        '201': { description: État changé. }
+        '404': { $ref: '#/components/responses/Introuvable' }
+        '409': { description: transition_interdite ou fournisseur_non_valide }
   /admin/demandes:
     get:
       tags: [admin]
@@ -1237,6 +1361,49 @@ components:
     EtatColis:
       type: string
       enum: [attendu, recu, mesure, anomalie, pret, expedie]
+    EtatValidation:
+      type: string
+      enum: [a_valider, valide, masque]
+    ChangementEtatValidation:
+      type: object
+      required: [etat]
+      properties:
+        etat: { $ref: '#/components/schemas/EtatValidation' }
+    CategorieAdmin:
+      type: object
+      required: [slug, cleLibelle]
+      properties:
+        slug: { type: string, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$', maxLength: 60 }
+        cleLibelle: { type: string, maxLength: 120, description: Clé de traduction du libellé }
+        ordre: { type: integer, minimum: 0, default: 0 }
+        parentId: { type: string, nullable: true }
+    FournisseurAdmin:
+      type: object
+      required: [nom, paysOrigine]
+      properties:
+        nom: { type: string, minLength: 2, maxLength: 120 }
+        paysOrigine: { type: string, pattern: '^[A-Z]{2}$' }
+        ville: { type: string, nullable: true }
+        categories: { type: array, items: { type: string } }
+        delaiMoyenJours: { type: integer, minimum: 0, maximum: 365, nullable: true }
+        contactInterne:
+          type: object
+          nullable: true
+          additionalProperties: { type: string }
+          description: Coordonnées internes, jamais exposées côté client.
+    ProduitAdmin:
+      type: object
+      required: [titre, categorieId, fournisseurId]
+      properties:
+        titre: { type: string, minLength: 2, maxLength: 200 }
+        description: { type: string, nullable: true }
+        categorieId: { type: string }
+        fournisseurId: { type: string }
+        prixIndicatif: { type: integer, minimum: 0, nullable: true, description: Unité mineure ; indicatif, confirmé par devis }
+        devise: { type: string, pattern: '^[A-Z]{3}$', nullable: true, description: Obligatoire avec un prix indicatif }
+        variantes: { type: array, items: { type: string } }
+        medias: { type: array, items: { type: string }, description: Clés de stockage }
+        misEnAvant: { type: boolean }
     Inscription:
       type: object
       required: [nom, pays, motDePasse, motDePasseConfirmation, cguAcceptees]

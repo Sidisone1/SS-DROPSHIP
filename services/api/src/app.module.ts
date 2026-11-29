@@ -12,6 +12,7 @@ import { ParrainageRecompenseService } from './auth/parrainage-recompense.servic
 import { SessionsService } from './auth/sessions.service.js';
 import { ComptesController } from './comptes/comptes.controller.js';
 import { ComptesService } from './comptes/comptes.service.js';
+import { CatalogueAdminController } from './catalogue/catalogue-admin.controller.js';
 import { CatalogueController } from './catalogue/catalogue.controller.js';
 import { CONFIGURATION, type Configuration } from './config.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
@@ -33,6 +34,7 @@ export class AppModule {
         ComptesController,
         UtilisateursAdminController,
         CatalogueController,
+        CatalogueAdminController,
       ],
       providers: [
         { provide: CONFIGURATION, useValue: config },

@@ -1,6 +1,6 @@
 # SS DROPSHIP — Document de reprise pour toute IA ou tout développeur
 
-**Mis à jour le 28/11/2026.** À lire en premier, avec [AGENTS.md](../AGENTS.md) (règles impératives).
+**Mis à jour le 29/11/2026.** À lire en premier, avec [AGENTS.md](../AGENTS.md) (règles impératives).
 Ce document dit **où en est le projet, comment le lancer, et quoi faire ensuite**.
 
 ---
@@ -18,7 +18,7 @@ Produits : site client, application mobile, back-office, API.
 | 1 — Arbitrages et backlog MVP | Fait; backlog validé D-025 |
 | S0 — Socle technique | Fait sauf hébergement/observabilité (au choix du propriétaire) |
 | S1 — Comptes, sessions, parrainage | Implémenté; tests historiques du dépôt |
-| S2 — Catalogue | En cours sur [PR #15](https://github.com/Sidisone1/SS-DROPSHIP/pull/15), première tranche partagée/CI verte |
+| S2 — Catalogue | En cours : lecture client et favoris ([PR #15](https://github.com/Sidisone1/SS-DROPSHIP/pull/15)) ; API admin US-CAT-06 avec audit et test sur base (branche `feat/s2-catalogue-admin`, D-028). Reste : écrans back-office et site |
 | Benchmark concurrents | [Comparatif et écarts produit](market-research/COMPETITORS_AND_PRODUCT_GAPS.md) ajouté le 28/11/2026 |
 | S3 à S12 | À faire |
 
@@ -53,7 +53,8 @@ pnpm --filter @ss-dropship/mobile start
 La CI GitHub Actions exécute lint, typecheck, tests et build à chaque PR.
 
 ## 5. Prochaines priorités de réalisation
-1. Terminer S2 : CRUD catalogue et fournisseurs côté Admin avec rôles et journal d'audit; API lecture filtrant produits publiés/fournisseurs validés; favoris persistants; fiche produit et recherche côté site; tests.
+1. Terminer S2 : API faite (lecture, favoris, CRUD admin `/admin/catalogue/*` avec audit). Reste : écrans du back-office (`apps/admin`) et du site (accueil, recherche, fiche, favoris), branchement mobile, réconciliation des types D-028.
+   Environnement sans accès à binaries.prisma.sh : `PRISMA_SCHEMA_ENGINE_BINARY=/bin/true pnpm turbo run typecheck test build --env-mode=loose`.
 2. Continuer S3–S4 : demandes directes / recherche / négociation, devis détaillés et frais visibles.
 3. S5–S6 : panier, wallet et paiements; aucun crédit sans webhook signé et aucun prestataire à annoncer avant contrat.
 4. S7 : réception du carton fermé, poids/dimensions et incidents extérieurs.

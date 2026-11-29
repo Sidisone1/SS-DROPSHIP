@@ -1,5 +1,14 @@
 # Historique des mises à jour
 
+## 2026-11-29 — Sprint S2 : gestion du catalogue par l'administrateur (US-CAT-06)
+- API `admin/catalogue` (rôle admin, double authentification) : catégories (liste, création, modification), fournisseurs et produits (liste filtrable par état, création, modification partielle, changement d'état). Pas de suppression : on masque.
+- Fournisseurs et produits sont **toujours créés « à valider »**, même si un autre état est envoyé. Un produit ne peut être validé que si son fournisseur l'est (`fournisseur_non_valide`). Transitions permises codées une seule fois dans `packages/types` (`TRANSITIONS_VALIDATION`, `produitValidable`) — D-028.
+- Chaque création, modification et changement d'état est journalisé avec avant/après. Prix indicatif en entier et devise obligatoirement ensemble.
+- Masquer un fournisseur retire immédiatement ses produits du site, des catégories et des favoris, sans rien supprimer.
+- Premier test sur vraie base du catalogue (`services/api/test/catalogue.e2e.test.ts`, 10 cas) : il couvre aussi les routes client et favoris de la tranche précédente, jusque-là sans test API. Cohérence `EtatValidation` vérifiée entre TypeScript, Prisma et OpenAPI.
+- OpenAPI : 10 routes admin et schémas `EtatValidation`, `CategorieAdmin`, `FournisseurAdmin`, `ProduitAdmin`. Restent à faire au S2 : écrans du back-office et du site (accueil, recherche, fiche, favoris).
+
+
 ## 2026-11-28 — Benchmark concurrentiel et API lecture catalogue
 - Ajout de `docs/market-research/COMPETITORS_AND_PRODUCT_GAPS.md` : comparaison de Sugargoo, CSSBuy, HooBuy, Superbuy, OrientDig et AllChinaBuy; acteurs émergents signalés séparément; écarts MVP/V2 et priorités, sans reprendre leurs tarifs comme promesses locales.
 - Mise à jour de `docs/REPRISE_IA.md` avec l'état de la PR, les dépendances réelles et la feuille de route pour faire évoluer SS DROPSHIP en plateforme complète.

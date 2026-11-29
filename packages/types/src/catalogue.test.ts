@@ -4,8 +4,10 @@ import {
   basculerFavori,
   categoriesAvecProduits,
   MENTION_PRIX_INDICATIF,
+  produitValidable,
   produitVisibleClient,
   rechercherCatalogue,
+  transitionValidationAutorisee,
   validerLienProduit,
   type CategorieCatalogue,
   type FournisseurCatalogue,
@@ -162,4 +164,16 @@ test('ajoute et retire un favori sans muter la liste source', () => {
 
 test('le libellé avertit que le prix reste indicatif et soumis à devis', () => {
   assert.match(MENTION_PRIX_INDICATIF, /indicatif.*devis/i);
+});
+
+test('validation back-office : transitions permises et produit validable seulement avec un fournisseur validé', () => {
+  assert.equal(transitionValidationAutorisee('a_valider', 'valide'), true);
+  assert.equal(transitionValidationAutorisee('valide', 'masque'), true);
+  assert.equal(transitionValidationAutorisee('masque', 'valide'), true);
+  assert.equal(transitionValidationAutorisee('valide', 'valide'), false);
+  assert.equal(transitionValidationAutorisee('a_valider', 'a_valider'), false);
+  assert.equal(produitValidable('valide'), true);
+  assert.equal(produitValidable('a_valider'), false);
+  assert.equal(produitValidable('masque'), false);
+  assert.equal(produitValidable(null), false);
 });
