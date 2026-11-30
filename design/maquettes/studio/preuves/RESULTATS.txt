@@ -1,4 +1,4 @@
-Projet ss-dropship — 2026-11-30T03:30:47.669Z
+Projet ss-dropship — 2026-11-30T13:41:24.830Z
 OK     site/tel : largeur 390px, 3 composants, navigation adaptée, pas de défilement horizontal
 OK     site/tab : largeur 820px, 3 composants, navigation adaptée, pas de défilement horizontal
 OK     site/ord : largeur 1280px, 3 composants, navigation adaptée, pas de défilement horizontal
@@ -31,4 +31,6 @@ OK     commande vocale/écrite « suivant »
 OK     plein écran
 OK     sauvegarde locale relue après rechargement
 OK     export PDF de toutes les pages (838 Ko)
+OK     écrans numérotés dans l'ordre (11 écrans, suivant 1 → 2)
+OK     lien direct vers un écran (#admin-app-ad-litiges)
 OK     aucune erreur JavaScript
