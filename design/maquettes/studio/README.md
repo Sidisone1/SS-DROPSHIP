@@ -9,6 +9,6 @@ Standard : [STANDARD_ARTEFACTS_INTERACTIFS](https://github.com/Sidisone1/SIKIDA-
 - **Accessibilité** : mode simple, lecture vocale, commandes vocales ou écrites.
 - **Simulé / Connecté** : toutes les actions et tous les formulaires de cette maquette sont **simulés** (aucun appel réseau).
 - **Source** : `studio.config.json` (contenu) + moteur commun `SIKIDA-DEVELOPMENT/studio/`.
-- **Preuves** : `preuves/` — captures des 6 modes, PDF de toutes les pages, `RESULTATS.txt` (33 contrôles réussis, 0 échec).
+- **Preuves** : `preuves/` — captures des 6 modes, PDF de toutes les pages, `RESULTATS.txt` (35 contrôles réussis, 0 échec).
 
 Limites : textes bambara à valider par un locuteur natif ; pas de voix bambara native (voix française utilisée) ; le PDF ne s'imprime pas depuis l'artefact claude.ai (utiliser `preuves/ss-dropship-maquette.pdf`).
