@@ -1,0 +1,34 @@
+Projet ss-dropship — 2026-11-30T03:30:47.669Z
+OK     site/tel : largeur 390px, 3 composants, navigation adaptée, pas de défilement horizontal
+OK     site/tab : largeur 820px, 3 composants, navigation adaptée, pas de défilement horizontal
+OK     site/ord : largeur 1280px, 3 composants, navigation adaptée, pas de défilement horizontal
+OK     app/tel : largeur 390px, 3 composants, navigation adaptée, pas de défilement horizontal
+OK     app/tab : largeur 820px, 3 composants, navigation adaptée, pas de défilement horizontal
+OK     app/ord : largeur 1280px, 3 composants, navigation adaptée, pas de défilement horizontal
+OK     navigation entre pages (Accueil → Commandes)
+OK     langue bm : « Commandes »
+OK     langue en : « Orders »
+OK     langue fr : « Commandes »
+OK     autre langue (soninké) avec repli signalé
+OK     thème nuit
+OK     interface client : « Commandes »
+OK     interface pro : « Réception »
+OK     interface admin : « Vue d'ensemble »
+OK     panneau éditeur visible
+OK     édition directe du texte
+OK     annuler
+OK     rétablir
+OK     dupliquer un composant
+OK     supprimer un composant
+OK     ajouter un composant
+OK     couleur de charte modifiée
+OK     ajouter une page
+OK     sélecteur d'icônes Bogolan
+OK     validation du formulaire (champs obligatoires)
+OK     envoi simulé du formulaire
+OK     mode simplifié
+OK     commande vocale/écrite « suivant »
+OK     plein écran
+OK     sauvegarde locale relue après rechargement
+OK     export PDF de toutes les pages (838 Ko)
+OK     aucune erreur JavaScript

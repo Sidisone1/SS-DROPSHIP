@@ -1,5 +1,7 @@
 # Historique des mises à jour
 
+- 2026-11-30 — Maquette interactive SIKIDA Studio (`design/maquettes/studio/`) : 6 modes, éditeur visuel, langues bm/fr/en, assistance vocale, interfaces client, pro, admin. Tests Playwright : 33 OK, 0 échec. Artefact : https://claude.ai/artifact/JMuVjjk5WHyATaHPMEZycm
+
 ## 2026-11-17 — Initialisation et consolidation
 - Dépôt SS-DROPSHIP initialement vide; accès GitHub lecture/écriture vérifié.
 - Création du README, cahier des charges, architecture, décisions, roadmap et directives des agents.

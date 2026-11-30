@@ -1,0 +1,540 @@
+{
+ "id": "ss-dropship",
+ "name": "SS DROPSHIP",
+ "version": "studio-1",
+ "tagline": "Achetez partout, recevez au Mali.||Buy anywhere, receive in Mali.||Fɛn san yɔrɔ bɛɛ, a sɔrɔ Mali.",
+ "logo": {
+  "a": "SS ",
+  "b": "DROPSHIP"
+ },
+ "brandIcon": "ship",
+ "brand": {
+  "pri": "#0077C8",
+  "acc": "#F21A16",
+  "ink": "#10213D",
+  "bg": "#F4F6F8",
+  "surf": "#FFFFFF",
+  "line": "#DFE5EC",
+  "mut": "#5B6B80",
+  "bog": "#7A4A1E",
+  "night": {
+   "pri": "#3FA3EC",
+   "bg": "#0B1220",
+   "surf": "#141D2E"
+  }
+ },
+ "fonts": {
+  "display": "Poppins",
+  "body": "Inter"
+ },
+ "style": {
+  "radius": 14,
+  "density": 1,
+  "scale": 1
+ },
+ "footer": [
+  {
+   "title": "Services",
+   "links": [
+    "Agent d'achat||Purchasing agent",
+    "Sourcing",
+    "Entrepôt||Warehouse",
+    "Livraison||Delivery"
+   ]
+  },
+  {
+   "title": "Aide||Help||Dɛmɛ",
+   "links": [
+    "Suivi de colis||Tracking",
+    "+223 70 00 00 00"
+   ]
+  },
+  {
+   "title": "Légal||Legal",
+   "links": [
+    "Conditions||Terms",
+    "Douane||Customs"
+   ]
+  }
+ ],
+ "interfaces": {
+  "client": {
+   "label": "Client||Customer||Sannikɛla",
+   "user": "Mariam Touré",
+   "navCta": [
+    {
+     "label": "Connexion||Log in||Don",
+     "to": "devis",
+     "style": "cl"
+    },
+    {
+     "label": "Demander un devis||Get a quote||Sɔngɔ ɲini",
+     "to": "devis"
+    }
+   ],
+   "site": [
+    {
+     "id": "accueil",
+     "title": "Accueil||Home||So",
+     "icon": "home",
+     "help": "Envoyez le lien d'un produit, nous l'achetons et le livrons au Mali.",
+     "blocks": [
+      {
+       "type": "hero",
+       "eyebrow": "Agent d'achat · entrepôt · livraison||Buying agent · warehouse · delivery",
+       "title": "Envoyez un lien, recevez le colis.||Send a link, get the parcel.||Siri ci, i ka minɛn sɔrɔ.",
+       "text": "Chine, Dubaï, Turquie, Europe : nous achetons, contrôlons, groupons et livrons jusqu'à votre porte à Bamako.||We buy, inspect, consolidate and deliver to your door in Bamako.",
+       "buttons": [
+        {
+         "label": "Demander un devis||Get a quote",
+         "to": "devis"
+        },
+        {
+         "label": "Suivre un colis||Track",
+         "to": "suivi",
+         "style": "cl"
+        }
+       ],
+       "icon": "ship"
+      },
+      {
+       "type": "features",
+       "title": "Nos services||Services",
+       "items": [
+        {
+         "icon": "cart",
+         "title": "Agent d'achat||Buying agent",
+         "text": "Achat en votre nom."
+        },
+        {
+         "icon": "search",
+         "title": "Sourcing",
+         "text": "Fournisseurs vérifiés."
+        },
+        {
+         "icon": "warehouse",
+         "title": "Entrepôt||Warehouse",
+         "text": "Stockage et groupage."
+        },
+        {
+         "icon": "plane",
+         "title": "Fret aérien||Air freight",
+         "text": "7 à 12 jours."
+        },
+        {
+         "icon": "ship",
+         "title": "Fret maritime||Sea freight",
+         "text": "45 à 60 jours."
+        },
+        {
+         "icon": "douane",
+         "title": "Dédouanement||Customs",
+         "text": "Formalités incluses."
+        }
+       ]
+      },
+      {
+       "type": "steps",
+       "title": "4 étapes||4 steps",
+       "items": [
+        {
+         "title": "Lien ou photo",
+         "text": "Du produit voulu."
+        },
+        {
+         "title": "Devis",
+         "text": "Prix tout compris."
+        },
+        {
+         "title": "Paiement",
+         "text": "Mobile Money ou virement."
+        },
+        {
+         "title": "Livraison",
+         "text": "Suivi en temps réel."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "devis",
+     "title": "Devis||Quote||Sɔngɔ",
+     "icon": "devis",
+     "blocks": [
+      {
+       "type": "form",
+       "title": "Demande de devis||Quote request",
+       "fields": [
+        {
+         "label": "Lien du produit||Product link",
+         "type": "text",
+         "required": true,
+         "placeholder": "https://…"
+        },
+        {
+         "label": "Quantité||Quantity",
+         "type": "number",
+         "required": true,
+         "placeholder": "10"
+        },
+        {
+         "label": "Transport",
+         "type": "select",
+         "options": [
+          "Aérien",
+          "Maritime",
+          "Express"
+         ],
+         "required": true
+        },
+        {
+         "label": "Téléphone||Phone",
+         "type": "tel",
+         "required": true
+        }
+       ],
+       "submit": "Envoyer||Send||A ci",
+       "success": "Devis demandé. Réponse sous 24 h (simulé).",
+       "backend": "simule"
+      }
+     ]
+    },
+    {
+     "id": "suivi",
+     "title": "Suivi||Tracking||Kɔlɔsi",
+     "icon": "suivi",
+     "blocks": [
+      {
+       "type": "list",
+       "title": "Colis SSD-24117",
+       "items": [
+        {
+         "icon": "store",
+         "title": "Acheté chez le fournisseur",
+         "text": "Guangzhou · 12/11",
+         "badge": "Fait"
+        },
+        {
+         "icon": "warehouse",
+         "title": "Entrepôt Chine",
+         "text": "Contrôle qualité · 15/11",
+         "badge": "Fait"
+        },
+        {
+         "icon": "plane",
+         "title": "En vol vers Bamako",
+         "text": "Arrivée prévue 29/11",
+         "badge": "En cours",
+         "tone": "warn"
+        },
+        {
+         "icon": "truck",
+         "title": "Livraison à domicile",
+         "text": "À venir",
+         "badge": "À venir",
+         "tone": "mute"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "app": [
+    {
+     "id": "a-accueil",
+     "title": "Accueil||Home||So",
+     "icon": "home",
+     "blocks": [
+      {
+       "type": "balance",
+       "label": "Portefeuille · exemple||Wallet · sample",
+       "value": "125 000 FCFA",
+       "note": "Paiements bientôt actifs.",
+       "buttons": [
+        {
+         "label": "Recharger||Top up",
+         "act": "Recharge simulée"
+        },
+        {
+         "label": "Devis",
+         "to": "a-commandes"
+        }
+       ]
+      },
+      {
+       "type": "quick",
+       "items": [
+        {
+         "icon": "devis",
+         "label": "Devis"
+        },
+        {
+         "icon": "suivi",
+         "label": "Suivi",
+         "to": "a-colis"
+        },
+        {
+         "icon": "warehouse",
+         "label": "Entrepôt"
+        },
+        {
+         "icon": "support",
+         "label": "Aide"
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "title": "Colis en cours||Active parcels",
+       "items": [
+        {
+         "icon": "plane",
+         "title": "SSD-24117 · 3 cartons",
+         "text": "Arrivée 29/11",
+         "badge": "En vol",
+         "tone": "warn"
+        },
+        {
+         "icon": "ship",
+         "title": "SSD-24090 · 1 m³",
+         "text": "Arrivée 18/12",
+         "badge": "En mer",
+         "tone": "warn"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a-commandes",
+     "title": "Commandes||Orders",
+     "icon": "cart",
+     "blocks": [
+      {
+       "type": "table",
+       "title": "Mes commandes",
+       "cols": [
+        "N°",
+        "Produit",
+        "Montant",
+        "Statut"
+       ],
+       "rows": [
+        [
+         "SSD-24117",
+         "Chaussures x30",
+         "412 000 F",
+         "En vol"
+        ],
+        [
+         "SSD-24090",
+         "Pièces moto",
+         "890 000 F",
+         "En mer"
+        ],
+        [
+         "SSD-24021",
+         "Téléphones x5",
+         "650 000 F",
+         "Livré"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a-colis",
+     "title": "Colis||Parcels",
+     "icon": "box",
+     "blocks": [
+      {
+       "type": "chart",
+       "title": "Volume par mode",
+       "items": [
+        {
+         "label": "Aérien",
+         "value": 38,
+         "display": "38 kg"
+        },
+        {
+         "label": "Maritime",
+         "value": 120,
+         "display": "1,2 m³"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a-profil",
+     "title": "Profil||Profile",
+     "icon": "user",
+     "blocks": [
+      {
+       "type": "profile",
+       "name": "Mariam Touré",
+       "role": "Commerçante · Bamako",
+       "items": [
+        {
+         "icon": "pin",
+         "title": "Adresse de livraison",
+         "text": "Kalaban Coura"
+        },
+        {
+         "icon": "wallet",
+         "title": "Paiement",
+         "text": "Orange Money"
+        },
+        {
+         "icon": "langue",
+         "title": "Langue",
+         "text": "Français"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "pro": {
+   "label": "Entrepôt / Transitaire||Warehouse",
+   "user": "Entrepôt Guangzhou",
+   "app": [
+    {
+     "id": "p-reception",
+     "title": "Réception",
+     "icon": "warehouse",
+     "blocks": [
+      {
+       "type": "form",
+       "title": "Enregistrer un colis",
+       "fields": [
+        {
+         "label": "N° commande",
+         "type": "text",
+         "required": true,
+         "placeholder": "SSD-24117"
+        },
+        {
+         "label": "Poids (kg)",
+         "type": "number",
+         "required": true
+        },
+        {
+         "label": "État",
+         "type": "select",
+         "options": [
+          "Conforme",
+          "Endommagé",
+          "Incomplet"
+         ],
+         "required": true
+        }
+       ],
+       "submit": "Valider la réception",
+       "success": "Colis enregistré, client notifié (simulé).",
+       "backend": "simule"
+      }
+     ]
+    },
+    {
+     "id": "p-expeditions",
+     "title": "Expéditions",
+     "icon": "truck",
+     "blocks": [
+      {
+       "type": "table",
+       "title": "Groupages",
+       "cols": [
+        "Lot",
+        "Mode",
+        "Colis",
+        "Départ"
+       ],
+       "rows": [
+        [
+         "LOT-112",
+         "Aérien",
+         "42",
+         "30/11"
+        ],
+        [
+         "LOT-113",
+         "Maritime",
+         "118",
+         "05/12"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "admin": {
+   "label": "Administration||Admin",
+   "user": "Équipe SS",
+   "app": [
+    {
+     "id": "ad-vue",
+     "title": "Vue d'ensemble",
+     "icon": "chart",
+     "blocks": [
+      {
+       "type": "stats",
+       "items": [
+        {
+         "icon": "cart",
+         "value": "184",
+         "label": "commandes / mois"
+        },
+        {
+         "icon": "box",
+         "value": "612",
+         "label": "colis"
+        },
+        {
+         "icon": "wallet",
+         "value": "48 M F",
+         "label": "volume"
+        },
+        {
+         "icon": "alert",
+         "value": "3",
+         "label": "litiges"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ad-litiges",
+     "title": "Litiges",
+     "icon": "alert",
+     "blocks": [
+      {
+       "type": "list",
+       "title": "À traiter",
+       "items": [
+        {
+         "icon": "alert",
+         "title": "Colis endommagé",
+         "text": "SSD-24055",
+         "badge": "Ouvert",
+         "tone": "bad"
+        },
+        {
+         "icon": "douane",
+         "title": "Blocage douane",
+         "text": "LOT-109",
+         "badge": "En cours",
+         "tone": "warn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
