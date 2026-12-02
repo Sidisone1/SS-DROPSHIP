@@ -44,7 +44,9 @@ export class CodesVerificationService {
       },
     });
     const modele = objet === 'mot_de_passe' ? 'code.reinitialisation' : 'code.verification';
-    return this.notifications.envoyerCode(utilisateur, modele, code, `code:${enregistrement.id}`);
+    const canalForce: 'sms' | 'email' | undefined =
+      objet === 'telephone' ? 'sms' : objet === 'email' ? 'email' : undefined;
+    return this.notifications.envoyerCode(utilisateur, modele, code, `code:${enregistrement.id}`, canalForce);
   }
 
   /** Consomme le code s'il est valide ; sinon compte l'essai et bloque au 5e. */

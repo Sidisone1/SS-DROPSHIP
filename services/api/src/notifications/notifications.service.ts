@@ -32,9 +32,12 @@ export class NotificationsService {
     modele: 'code.verification' | 'code.reinitialisation',
     code: string,
     cle: string,
+    canalForce?: 'sms' | 'email',
   ): Promise<'sms' | 'email'> {
-    const canal = utilisateur.telephone ? 'sms' : 'email';
-    const contact = utilisateur.telephone ?? utilisateur.email ?? '';
+    const canal = canalForce ?? (utilisateur.telephone ? 'sms' : 'email');
+    const contact = canal === 'sms'
+      ? (utilisateur.telephone ?? utilisateur.email ?? '')
+      : (utilisateur.email ?? utilisateur.telephone ?? '');
     if (!this.disponible(canal)) throw canalIndisponible();
     let referenceEnvoi: string;
     try {
