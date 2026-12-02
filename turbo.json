@@ -14,6 +14,10 @@
         "^build",
         "prisma:generate"
       ],
+      "env": [
+        "API_URL",
+        "NODE_ENV"
+      ],
       "outputs": [
         "dist/**",
         ".next/**",
