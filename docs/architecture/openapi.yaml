@@ -1236,6 +1236,7 @@ components:
         motDePasseConfirmation: { type: string, format: password }
         codeParrainage: { type: string, description: "Facultatif (D-005). Invalide → message, inscription possible sans code." }
         cguAcceptees: { type: boolean, const: true }
+        canalVerification: { type: string, enum: [telephone, email], description: "Canal pour le code OTP. Si un seul contact fourni, déduit automatiquement." }
       anyOf:
         - required: [telephone]
         - required: [email]

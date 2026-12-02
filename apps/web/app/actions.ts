@@ -31,9 +31,6 @@ export async function inscrire(_: EtatFormulaire, f: FormData): Promise<EtatForm
       champs: verification.erreurs as Record<string, string>,
     };
   }
-  if (texte(f, 'telephone') && texte(f, 'email')) {
-    return { message: 'Indiquez un téléphone ou un email, pas les deux.', champs: { contact: 'un_seul' } };
-  }
   const r = await appelerApi<{ utilisateurId: string; canalVerification: string; avertissement?: string } & ErreurApi>(
     '/auth/inscription',
     {
@@ -46,6 +43,7 @@ export async function inscrire(_: EtatFormulaire, f: FormData): Promise<EtatForm
         motDePasseConfirmation: String(f.get('motDePasseConfirmation') ?? ''),
         codeParrainage: texte(f, 'codeParrainage') || undefined,
         cguAcceptees: f.get('cguAcceptees') === 'on',
+        canalVerification: (texte(f, 'canalVerification') as 'telephone' | 'email' | undefined) || undefined,
       },
     },
   );
