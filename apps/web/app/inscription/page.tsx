@@ -29,7 +29,7 @@ export default async function Inscription({ searchParams }: { searchParams: Prom
               ))}
             </select>
           </label>
-          <p className="note">Un seul contact : votre téléphone (recommandé) ou votre email.</p>
+          <p className="note">Renseignez au moins un contact. Si vous renseignez les deux, choisissez comment recevoir votre code de vérification.</p>
           <label>
             {t('auth.champ.telephone')}
             <input name="telephone" type="tel" autoComplete="tel" placeholder="+223 …" />
@@ -37,6 +37,13 @@ export default async function Inscription({ searchParams }: { searchParams: Prom
           <label>
             {t('auth.champ.email')}
             <input name="email" type="email" autoComplete="email" />
+          </label>
+          <label>
+            Canal de vérification
+            <select name="canalVerification" defaultValue="telephone">
+              <option value="telephone">SMS (numéro de téléphone)</option>
+              <option value="email">Email</option>
+            </select>
           </label>
           <label>
             {t('auth.champ.motDePasse')}

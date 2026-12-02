@@ -25,6 +25,7 @@ export interface DonneesInscription {
   pays: string;
   motDePasse: string;
   codeParrainage?: string | undefined;
+  canalVerification?: 'telephone' | 'email' | undefined;
 }
 
 // Empreinte factice : la vérification d'un compte inexistant prend le même temps (pas de révélation d'existence).
@@ -59,12 +60,15 @@ export class AuthService {
       throw invalide('Numéro de téléphone invalide.', { champs: { telephone: 'invalide' } });
     if (d.email && !email) throw invalide('Adresse email invalide.', { champs: { email: 'invalide' } });
     if (!telephone && !email) throw invalide('Indiquez un téléphone ou un email.', { champs: { telephone: 'requis' } });
-    // Un seul contact au MVP : le contact vérifié est le seul utilisable pour se connecter (règle reprise de la
-    // version S1 publiée sur main, D-027) ; aucun contact non vérifié ne peut ouvrir une session ni bloquer un tiers.
-    if (telephone && email) {
-      throw invalide('Utilisez un téléphone ou un email, pas les deux.', { champs: { contact: 'un_seul' } });
-    }
-    if (!this.notifications.disponible(telephone ? 'sms' : 'email')) throw canalIndisponible();
+
+    // Choisir le canal de vérification : préférence explicite si les deux contacts sont fournis, sinon auto.
+    const canalPrefere: 'telephone' | 'email' =
+      telephone && email
+        ? (d.canalVerification ?? 'telephone')
+        : telephone
+          ? 'telephone'
+          : 'email';
+    if (!this.notifications.disponible(canalPrefere === 'telephone' ? 'sms' : 'email')) throw canalIndisponible();
     const faiblesse = verifierRobustesse(d.motDePasse);
     if (faiblesse) throw invalide(faiblesse, { champs: { motDePasse: 'faible' } });
 
@@ -122,7 +126,7 @@ export class AuthService {
       return u;
     });
 
-    const canalVerification = await this.codes.emettre(utilisateur, telephone ? 'telephone' : 'email');
+    const canalVerification = await this.codes.emettre(utilisateur, canalPrefere);
     await this.audit.journaliser({
       acteurId: utilisateur.id,
       action: 'compte.creation',
@@ -142,7 +146,13 @@ export class AuthService {
   async verifierContact(utilisateurId: string, code: string): Promise<void> {
     const u = await this.prisma.utilisateur.findUnique({ where: { id: utilisateurId } });
     if (u?.etat !== 'a_verifier') throw invalide('Aucune vérification en attente pour ce compte.');
-    await this.codes.consommer(u.id, u.telephone ? 'telephone' : 'email', code);
+    const codeEnAttente = await this.prisma.codeVerification.findFirst({
+      where: { utilisateurId: u.id, utiliseLe: null, objet: { in: ['telephone', 'email'] } },
+      orderBy: { creeLe: 'desc' },
+      select: { objet: true },
+    });
+    const objetCanal = (codeEnAttente?.objet as 'telephone' | 'email' | undefined) ?? (u.telephone ? 'telephone' : 'email');
+    await this.codes.consommer(u.id, objetCanal, code);
     await this.prisma.utilisateur.update({ where: { id: u.id }, data: { etat: 'actif' } });
     await this.audit.journaliser({
       acteurId: u.id,
@@ -155,7 +165,13 @@ export class AuthService {
   async renvoyerCode(utilisateurId: string): Promise<'sms' | 'email'> {
     const u = await this.prisma.utilisateur.findUnique({ where: { id: utilisateurId } });
     if (u?.etat !== 'a_verifier') throw invalide('Aucune vérification en attente pour ce compte.');
-    return this.codes.emettre(u, u.telephone ? 'telephone' : 'email');
+    const codeEnAttente = await this.prisma.codeVerification.findFirst({
+      where: { utilisateurId: u.id, utiliseLe: null, objet: { in: ['telephone', 'email'] } },
+      orderBy: { creeLe: 'desc' },
+      select: { objet: true },
+    });
+    const objetCanal = (codeEnAttente?.objet as 'telephone' | 'email' | undefined) ?? (u.telephone ? 'telephone' : 'email');
+    return this.codes.emettre(u, objetCanal);
   }
 
   /** US-AUT-03 : connexion ; double authentification obligatoire pour le personnel (ADR-004). */

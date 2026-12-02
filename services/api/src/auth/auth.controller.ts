@@ -23,6 +23,7 @@ const schemaInscription = z
     motDePasseConfirmation: z.string(),
     codeParrainage: z.string().max(20).optional(),
     cguAcceptees: z.literal(true),
+    canalVerification: z.enum(['telephone', 'email']).optional(),
   })
   .refine((d) => d.motDePasse === d.motDePasseConfirmation, {
     path: ['motDePasseConfirmation'],
