@@ -1,8 +1,8 @@
 import { traducteur } from '@ss-dropship/i18n';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { EnTete } from '../../composants/EnTete';
-import { Formulaire } from '../../composants/Formulaire';
 import { verifier } from '../actions';
+import { SaisieOtp } from './SaisieOtp';
 
 /** Vérification du contact (US-AUT-02). */
 export default async function Verification({
@@ -13,24 +13,26 @@ export default async function Verification({
   const t = traducteur('fr');
   const { u, canal, avertissement } = await searchParams;
   if (!u) redirect('/inscription');
+  const canalOtp: 'sms' | 'email' = canal === 'email' ? 'email' : 'sms';
   return (
     <>
-      <EnTete t={t} />
-      <main className="conteneur etroit">
+      <header className="en-tete-secondaire">
+        <Link href="/inscription" className="retour" aria-label="Retour à l'inscription">
+          ←
+        </Link>
         <h1>{t('auth.verification.titre')}</h1>
-        {avertissement ? <p className="alerte">{t('auth.parrainage.invalide')}</p> : null}
-        <p>{t(canal === 'email' ? 'auth.verification.texte.email' : 'auth.verification.texte.sms')}</p>
-        <Formulaire
-          action={verifier}
-          bouton={t('auth.verification.bouton')}
-          secondaire={{ nom: 'action', valeur: 'renvoyer', libelle: t('auth.verification.renvoyer') }}
-        >
-          <input type="hidden" name="utilisateurId" value={u} />
-          <label>
-            {t('auth.champ.code')}
-            <input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} />
-          </label>
-        </Formulaire>
+        <div className="frise-bogolan" aria-hidden="true" />
+      </header>
+      <main className="conteneur etroit">
+        {avertissement ? (
+          <p className="alerte" role="alert">
+            {t('auth.parrainage.invalide')}
+          </p>
+        ) : null}
+        <SaisieOtp action={verifier} utilisateurId={u} canal={canalOtp} />
+        <p className="note centre" style={{ marginTop: 'var(--ss-espace-l)' }}>
+          <Link href="/inscription">Mauvaise adresse ? Revenir à l&apos;inscription</Link>
+        </p>
       </main>
     </>
   );

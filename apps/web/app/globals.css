@@ -274,3 +274,292 @@ h3 {
   margin: 0;
   font-weight: 700;
 }
+
+/* ── Page centrée (connexion, sans en-tête global) ───────────────────────── */
+.page-pleine {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ss-espace-xl) var(--ss-espace-l);
+  gap: var(--ss-espace-xl);
+}
+.page-pleine .logo-pleine {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--ss-nuit);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--ss-espace-s);
+}
+.page-pleine .logo-pleine .marque {
+  color: var(--ss-blanc);
+  background: var(--ss-bleu);
+  border-radius: var(--ss-rayon-s);
+  padding: 2px 8px;
+}
+.page-pleine .formulaire {
+  width: 100%;
+  max-width: 440px;
+}
+.page-pleine h1 {
+  margin: var(--ss-espace-s) 0 var(--ss-espace-xs);
+  text-align: center;
+}
+.page-pleine .sous-titre {
+  margin: 0 0 var(--ss-espace-l);
+  color: var(--ss-role-texteSecondaire);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ── En-tête de page secondaire (inscription, vérification) ──────────────── */
+.en-tete-secondaire {
+  display: flex;
+  align-items: center;
+  gap: var(--ss-espace-m);
+  padding: var(--ss-espace-l);
+  padding-bottom: calc(var(--ss-espace-l) + 8px);
+  background: var(--ss-role-enTete);
+  color: var(--ss-role-texteSurEnTete);
+  position: relative;
+}
+.en-tete-secondaire h1 {
+  color: var(--ss-role-texteSurEnTete);
+  font-size: 20px;
+  margin: 0;
+  flex: 1;
+}
+.en-tete-secondaire .retour {
+  color: var(--ss-blanc);
+  text-decoration: none;
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+.en-tete-secondaire .frise-bogolan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+}
+
+/* ── Onglets (téléphone / email) ──────────────────────────────────────────── */
+.onglets {
+  display: flex;
+  border-bottom: 2px solid var(--ss-bordure);
+  margin-bottom: var(--ss-espace-l);
+}
+.onglet {
+  flex: 1;
+  padding: var(--ss-espace-m);
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: var(--ss-role-texteSecondaire);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.onglet.actif {
+  color: var(--ss-bleu);
+  border-bottom-color: var(--ss-bleu);
+}
+
+/* ── Champ téléphone avec indicatif pays ──────────────────────────────────── */
+.groupe-telephone {
+  display: flex;
+}
+.indicatif {
+  font: inherit;
+  font-size: 16px;
+  padding: var(--ss-espace-m);
+  border: 1px solid var(--ss-bordure);
+  border-right: none;
+  border-radius: var(--ss-rayon-s) 0 0 var(--ss-rayon-s);
+  background: var(--ss-role-fondSecondaire);
+  color: var(--ss-role-texte);
+  min-width: 90px;
+  cursor: pointer;
+}
+.indicatif:focus {
+  outline: 3px solid var(--ss-bleu);
+  outline-offset: 1px;
+  position: relative;
+  z-index: 1;
+}
+.groupe-telephone input {
+  border-radius: 0 var(--ss-rayon-s) var(--ss-rayon-s) 0;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Indicateur de force du mot de passe ──────────────────────────────────── */
+.force-mdp {
+  display: grid;
+  gap: var(--ss-espace-xs);
+}
+.force-barres {
+  display: flex;
+  gap: 4px;
+  margin-top: var(--ss-espace-xs);
+}
+.force-barre {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ss-bordure);
+  transition: background 0.2s;
+}
+.force-barre.faible { background: var(--ss-rouge); }
+.force-barre.moyen  { background: var(--ss-role-texteSecondaire); }
+.force-barre.fort   { background: var(--ss-bleu); }
+.force-libelle {
+  font-size: 12px;
+  color: var(--ss-role-texteSecondaire);
+}
+.force-libelle.faible { color: var(--ss-rouge); }
+.force-libelle.fort   { color: var(--ss-bleu); }
+
+/* ── Section parrainage ───────────────────────────────────────────────────── */
+.section-parrainage {
+  border: 2px dashed var(--ss-bordure);
+  border-radius: var(--ss-rayon-m);
+  padding: var(--ss-espace-l);
+  display: grid;
+  gap: var(--ss-espace-m);
+}
+.section-parrainage-titre {
+  display: flex;
+  align-items: center;
+  gap: var(--ss-espace-s);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ss-role-texte);
+}
+
+/* ── Champ avec icône ─────────────────────────────────────────────────────── */
+.champ-avec-icone {
+  position: relative;
+}
+.champ-avec-icone input {
+  padding-left: calc(var(--ss-espace-m) * 2 + 24px);
+  width: 100%;
+}
+.icone-champ {
+  position: absolute;
+  left: var(--ss-espace-m);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.45;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Sélecteur de canal (SMS / Email) ─────────────────────────────────────── */
+.canal-choix {
+  display: flex;
+  border: 1px solid var(--ss-bordure);
+  border-radius: var(--ss-rayon-m);
+  overflow: hidden;
+}
+.canal-btn {
+  flex: 1;
+  padding: var(--ss-espace-s) var(--ss-espace-m);
+  text-align: center;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: var(--ss-role-texteSecondaire);
+  transition: background 0.15s, color 0.15s;
+}
+.canal-btn.actif {
+  background: var(--ss-bleu);
+  color: var(--ss-blanc);
+}
+
+/* ── OTP : 6 cases ────────────────────────────────────────────────────────── */
+.otp-grille {
+  display: flex;
+  gap: var(--ss-espace-m);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.otp-case {
+  width: 48px;
+  height: 56px;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  border: 2px solid var(--ss-bordure);
+  border-radius: var(--ss-rayon-m);
+  color: var(--ss-nuit);
+  background: var(--ss-blanc);
+  transition: border-color 0.15s;
+  font-family: inherit;
+}
+.otp-case:focus {
+  outline: none;
+  border-color: var(--ss-bleu);
+}
+.otp-case.rempli {
+  border-color: var(--ss-bleu);
+}
+
+/* ── Bouton contour ────────────────────────────────────────────────────────── */
+.bouton-contour {
+  background: transparent;
+  border: 2px solid var(--ss-role-action);
+  color: var(--ss-role-action);
+}
+.bouton-contour:hover {
+  background: var(--ss-role-action);
+  color: var(--ss-role-texteSurAction);
+}
+
+/* ── Diviseur « ou » ──────────────────────────────────────────────────────── */
+.diviseur-ou {
+  display: flex;
+  align-items: center;
+  gap: var(--ss-espace-m);
+  color: var(--ss-role-texteSecondaire);
+  font-size: 13px;
+}
+.diviseur-ou::before,
+.diviseur-ou::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ss-bordure);
+}
+
+/* ── Cercle icône (page vérification) ─────────────────────────────────────── */
+.cercle-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--ss-role-fondSecondaire);
+  margin: var(--ss-espace-l) auto;
+}
+
+/* ── Compte à rebours (renvoyer le code) ──────────────────────────────────── */
+.compte-rebours {
+  font-size: 13px;
+  color: var(--ss-role-texteSecondaire);
+  text-align: center;
+}
