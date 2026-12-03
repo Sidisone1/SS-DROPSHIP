@@ -123,12 +123,20 @@ export class CatalogueController {
 
   @Public()
   @Get('fournisseurs')
-  async listerFournisseurs(@Query('pays') pays?: string, @Query('categorie') categorie?: string) {
+  async listerFournisseurs(
+    @Query('pays') pays?: string,
+    @Query('categorie') categorie?: string,
+    @Query('delaiMax') delaiMax?: string,
+  ) {
+    if (delaiMax !== undefined && (typeof delaiMax !== 'string' || !/^\d{1,4}$/.test(delaiMax))) {
+      throw invalide('Le délai maximum doit être un nombre entier de jours.');
+    }
     return this.prisma.fournisseur.findMany({
       where: {
         etat: 'valide',
         ...(pays ? { paysOrigine: pays.toUpperCase() } : {}),
         ...(categorie ? { categories: { has: categorie } } : {}),
+        ...(delaiMax !== undefined ? { delaiMoyenJours: { lte: Number(delaiMax) } } : {}),
       },
       select: { id: true, nom: true, paysOrigine: true, categories: true, delaiMoyenJours: true },
       orderBy: { nom: 'asc' },

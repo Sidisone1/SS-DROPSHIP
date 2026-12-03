@@ -49,6 +49,10 @@ export default async function Accueil() {
           </section>
         ) : null}
 
+        <p>
+          <Link href="/fournisseurs">{t('fournisseurs.titre')}</Link>
+        </p>
+
         <section aria-labelledby="titre-modes">
           <h2 id="titre-modes">{t('accueil.modes.titre')}</h2>
           <div className="grille-modes">

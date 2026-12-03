@@ -240,6 +240,11 @@ describe('catalogue : gestion admin puis lecture client', () => {
     const fournisseurs = (await http.get('/v1/fournisseurs?pays=cn').expect(200)).body;
     expect(fournisseurs).toHaveLength(1);
     expect(fournisseurs[0]).not.toHaveProperty('contactInterne');
+    expect((await http.get('/v1/fournisseurs?pays=CN&categorie=reseau&delaiMax=12').expect(200)).body).toEqual(
+      fournisseurs,
+    );
+    expect((await http.get('/v1/fournisseurs?delaiMax=11').expect(200)).body).toEqual([]);
+    await http.get('/v1/fournisseurs?delaiMax=-1').expect(422);
   });
 
   it('favoris persistants : ajout idempotent, liste, retrait', async () => {

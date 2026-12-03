@@ -1,5 +1,9 @@
 # Historique des mises à jour
 
+## 2026-12-03
+
+- S2 (US-CAT-05) : annuaire des fournisseurs vérifiés sur le site, avec filtres par pays, catégorie et délai moyen.
+
 ## 2026-11-29 — Sprint S2 : catalogue sur le site client (US-CAT-01 à 04)
 - Accueil : les catégories et les produits « à la une » viennent désormais du back-office (fin de la liste de catégories codée en dur) ; une catégorie sans produit visible n'apparaît pas ; API injoignable → rien d'inventé.
 - `/recherche` : recherche par nom, filtres catégorie et prix (entiers, min ≤ max) ; un lien Alibaba, 1688 ou Trendyol collé est reconnu par la règle partagée `validerLienProduit` et annonce la commande directe à venir (S3), un autre site est refusé avec un message.

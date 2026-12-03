@@ -19,6 +19,16 @@ export const fr = {
   'accueil.modes.negociation': 'Recherche avec négociation',
   'accueil.modes.negociation.detail': 'Un agent négocie le meilleur prix pour vous.',
 
+  'fournisseurs.titre': 'Fournisseurs vérifiés',
+  'fournisseurs.pays': 'Pays d’origine',
+  'fournisseurs.tousPays': 'Tous les pays',
+  'fournisseurs.delaiMax': 'Délai maximum (jours)',
+  'fournisseurs.delai': 'Délai moyen annoncé : {jours} j',
+  'fournisseurs.delaiInconnu': 'Délai à confirmer',
+  'fournisseurs.effacer': 'Effacer les filtres',
+  'fournisseurs.aucun': 'Aucun fournisseur vérifié ne correspond à ces filtres.',
+  'fournisseurs.indisponible': 'L’annuaire est momentanément indisponible.',
+
   'auth.inscription.titre': 'Créer un compte',
   'auth.champ.nom': 'Nom complet',
   'auth.champ.telephone': 'Téléphone',

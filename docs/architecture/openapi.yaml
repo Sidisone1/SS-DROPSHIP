@@ -470,7 +470,9 @@ paths:
       parameters:
         - { name: pays, in: query, schema: { type: string } }
         - { name: categorie, in: query, schema: { type: string } }
+        - { name: delaiMax, in: query, schema: { type: integer, minimum: 0, maximum: 9999 } }
       responses:
+        '422': { description: Filtre de délai invalide. }
         '404': { $ref: '#/components/responses/Introuvable' }
         '200':
           description: Fournisseurs.

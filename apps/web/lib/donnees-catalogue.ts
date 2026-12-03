@@ -25,3 +25,16 @@ export async function lireFavoris(jeton: string): Promise<ProduitPublic[] | 'ses
   if (r.statut === 401) return 'session';
   return r.ok ? r.donnees : null;
 }
+
+interface FournisseurPublic {
+  id: string;
+  nom: string;
+  paysOrigine: string;
+  categories: string[];
+  delaiMoyenJours: number | null;
+}
+
+export async function lireFournisseurs(filtres = new URLSearchParams()): Promise<FournisseurPublic[] | null> {
+  const r = await appelerApi<FournisseurPublic[]>(`/fournisseurs${filtres.size ? `?${filtres}` : ''}`);
+  return r.ok ? r.donnees : null;
+}

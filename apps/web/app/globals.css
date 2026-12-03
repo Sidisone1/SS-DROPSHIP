@@ -461,3 +461,9 @@ section + section {
     font-size: 13px;
   }
 }
+
+.annuaire-fournisseurs {
+  list-style: none;
+  padding: 0;
+  overflow-wrap: anywhere;
+}

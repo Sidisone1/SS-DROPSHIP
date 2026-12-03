@@ -87,3 +87,8 @@ Sujets ouverts : prix/frais et routes réels (M-003), intégrations de paiement 
 - [Registre des décisions](decisions/REGISTRE_DECISIONS.md)
 - [Benchmark concurrents et écarts](market-research/COMPETITORS_AND_PRODUCT_GAPS.md)
 - [Guide de travail par rôle](equipe/PROMPTS_EQUIPE.md)
+
+## Reprise du 03/12/2026 — annuaire web
+La branche `codex/annuaire-fournisseurs` part de la PR #18, elle-même empilée sur les PR #15 à #17. L’accueil ouvre l’annuaire des fournisseurs vérifiés. Le client peut filtrer par pays d’origine, catégorie et délai moyen maximal. Un fournisseur sans délai annoncé reste visible en l’absence de filtre de délai. Les coordonnées internes ne sont pas envoyées au site. L’essai mobile web se fait sur `/fournisseurs` avec un catalogue fictif. Le prochain lot du S2 est le branchement du catalogue et des favoris dans l’application mobile.
+
+Vérifications de cette reprise : Biome sans erreur, 21 tâches TypeScript/tests/build réussies et parcours navigateur sur petit écran (filtrer, résultat vide, effacer les filtres). Les fournisseurs de l’aperçu sont fictifs.
