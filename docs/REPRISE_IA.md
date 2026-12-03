@@ -6,6 +6,32 @@ des conversations.
 
 ---
 
+## 03/12/2026 — Commandes pour un tiers et délégation admin
+
+Branche `feat/dropshipping-roles`. Le site client propose **Mon compte → Commander pour un client**.
+L’acheteur reste le titulaire de la commande. Les coordonnées du destinataire sont enregistrées dans la commande,
+qui apparaît en attente de devis dans le compte acheteur et le back-office des rôles admin, achat et logistique.
+L’enregistrement est idempotent et ne touche pas au wallet. Les étapes devis, règlement, achat et livraison
+suivent les futurs modules S3–S8 (D-025).
+
+Appliquer la migration Prisma `20261203000000_dropshipping_roles` avant de lancer la version. Sur une base existante,
+désigner le propriétaire avec `ADMIN_EMAIL=<email du propriétaire> node dist/scripts/creer-admin.js --principal-existant`
+depuis le service API construit et configuré. Sur une base neuve, la création initiale attribue ce statut.
+La base impose un seul administrateur principal actif. Lui seul attribue les rôles délégués. Les changements sont
+audités et ferment les sessions de la personne concernée. La double authentification du personnel reste obligatoire.
+Les comptes administrateurs existants conservent leurs droits opérationnels jusqu’à réattribution par le propriétaire.
+
+Tests automatisés passés sur PostgreSQL embarqué : création idempotente, accès de l’acheteur, file des agents,
+refus d’accès et lecture des écritures de dépôt et retrait.
+
+Vérification manuelle après installation sur une base de test. Depuis un compte client, saisir un lien produit,
+une quantité et un destinataire fictif. Vérifier la même référence dans le back-office. Dans **Attribution des rôles**,
+attribuer uniquement **Comptable** à un compte de test, puis s’y reconnecter avec la double authentification.
+Vérifier la vue **Wallet et paiements** et la lecture des dépôts et retraits déjà comptabilisés.
+La vue financière lit les écritures confirmées du registre. Le branchement des prestataires et la génération
+des mouvements de production restent à traiter au sprint wallet.
+
+
 ## 1. Le projet en 5 lignes
 SS DROPSHIP est une plateforme d'agent d'achat international : le client commande ou fait chercher un produit en Chine,
 Turquie, Dubaï ou Europe ; SS DROPSHIP achète, réceptionne le colis **fermé** à l'entrepôt, l'expédie et le livre.

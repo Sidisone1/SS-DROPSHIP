@@ -10,16 +10,26 @@ const email = normaliserEmail(process.env.ADMIN_EMAIL ?? '');
 const motDePasse = process.env.ADMIN_MOT_DE_PASSE ?? '';
 const nom = process.env.ADMIN_NOM ?? 'Administrateur';
 if (!email) throw new Error('ADMIN_EMAIL invalide');
-const faiblesse = verifierRobustesse(motDePasse);
-if (faiblesse || motDePasse.length < 12)
-  throw new Error(`ADMIN_MOT_DE_PASSE refusé : ${faiblesse ?? '12 caractères minimum'}`);
-
 const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL ?? '' }) });
 const existe = await prisma.utilisateur.findUnique({ where: { email } });
-if (existe) {
-  console.error('Un compte existe déjà avec cet email ; utilisez PUT /v1/admin/utilisateurs/:id/roles.');
+if (process.argv.includes('--principal-existant')) {
+  if (!existe?.roles.includes('admin') || existe.etat !== 'actif') {
+    throw new Error('ADMIN_EMAIL doit correspondre à un administrateur actif.');
+  }
+  await prisma.$transaction([
+    prisma.utilisateur.update({ where: { id: existe.id }, data: { adminPrincipal: true } }),
+    prisma.journalAudit.create({
+      data: { action: 'role.principal', objetType: 'Utilisateur', objetId: existe.id, apres: { adminPrincipal: true } },
+    }),
+  ]);
+  console.log('Administrateur principal désigné.');
+} else if (existe) {
+  console.error('Un compte existe déjà avec cet email.');
   process.exitCode = 1;
 } else {
+  const faiblesse = verifierRobustesse(motDePasse);
+  if (faiblesse || motDePasse.length < 12)
+    throw new Error(`ADMIN_MOT_DE_PASSE refusé : ${faiblesse ?? '12 caractères minimum'}`);
   const u = await prisma.utilisateur.create({
     data: {
       nom,
@@ -28,6 +38,7 @@ if (existe) {
       paysCode: 'ML',
       etat: 'actif',
       roles: ['admin'],
+      adminPrincipal: true,
       cguAccepteesLe: new Date(),
     },
   });

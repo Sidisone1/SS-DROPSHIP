@@ -1,5 +1,6 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { appelerApi, type ErreurApi } from '../lib/api';
 import { type EtatFormulaire, etatDepuisErreur, texte } from '../lib/formulaire';
@@ -41,4 +42,17 @@ export async function deconnecter(): Promise<void> {
   if (jeton) await appelerApi('/auth/deconnexion', { methode: 'POST', jeton });
   await effacerJetons();
   redirect('/');
+}
+
+export async function attribuerRoles(id: string, _: EtatFormulaire, f: FormData): Promise<EtatFormulaire> {
+  const jeton = await jetonAcces();
+  if (!jeton) redirect('/');
+  const r = await appelerApi<ErreurApi>(`/admin/utilisateurs/${encodeURIComponent(id)}/roles`, {
+    methode: 'PUT',
+    jeton,
+    corps: { roles: f.getAll('roles') },
+  });
+  if (!r.ok) return etatDepuisErreur(r.donnees);
+  revalidatePath('/tableau-de-bord');
+  return { succes: 'Rôles enregistrés.' };
 }

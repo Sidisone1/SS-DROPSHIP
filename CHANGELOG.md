@@ -1,5 +1,10 @@
 # Historique des mises à jour
 
+## 2026-12-03 — Commandes pour un tiers et délégation admin
+
+- Enregistrement des commandes pour un destinataire tiers et consultation côté acheteur et back-office.
+- Attribution auditée des rôles par l’administrateur principal et consultation des mouvements wallet par le comptable.
+
 ## 2026-11-17 — Initialisation et consolidation
 - Dépôt SS-DROPSHIP initialement vide; accès GitHub lecture/écriture vérifié.
 - Création du README, cahier des charges, architecture, décisions, roadmap et directives des agents.

@@ -17,6 +17,7 @@ export interface UtilisateurConnecte {
   roles: string[];
   portee: Portee;
   sessionId: string;
+  adminPrincipal: boolean;
 }
 
 export const Utilisateur = createParamDecorator(

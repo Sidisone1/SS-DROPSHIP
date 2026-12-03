@@ -13,6 +13,9 @@ Produits : électronique, informatique, jeux vidéo, téléphones, équipements 
 - Back-office Admin : fournisseurs, demandes, commandes, tarifs, paiements, transitaires, entrepôts, support, contenus, rapports, paramètres.
 - Profils opérationnels séparés selon nécessité : agent d'achat, agent entrepôt, fournisseur, transitaire, comptable, support.
 - Permissions par rôle (RBAC), historique des actions sensibles et identifiants uniques.
+- L’administrateur principal peut attribuer ou retirer des rôles délégués depuis le back-office. Le rôle Comptable
+  ouvre uniquement la consultation des mouvements du wallet dans le back-office, dont les dépôts et les retraits
+  comptabilisés. Les autorisations sont vérifiées par l’API et les changements de rôle sont audités.
 
 ## 3. Connexion et création de compte
 Première visite : inscription, connexion, mot de passe oublié, validation de contact, réinitialisation sécurisée. Champs d'inscription habituels : nom, téléphone ou email, pays, mot de passe, confirmation, **code de parrainage facultatif**. Le code et le programme de parrainage doivent rester accessibles dans le compte une fois connecté. Prévoir un indicateur de récompenses et un historique.
@@ -32,6 +35,11 @@ La distribution exacte des cinq onglets et des services reste configurable dans 
 - Commande directe : client connaît le produit ou transmet un lien.
 - Recherche de produit : client décrit ce qu'il cherche, avec photos/vidéos si nécessaire.
 - Recherche avec négociation : agent contacte les fournisseurs et propose une ou plusieurs offres.
+
+**Commande directe pour un tiers** : l’acheteur indique le produit, la quantité et les coordonnées de livraison du
+client final. Il conserve le suivi, le devis et les obligations de paiement dans son propre compte. Les agents
+autorisés voient le destinataire de la commande. Le premier incrément enregistre la commande et la rend visible
+dans la file de devis. L’exécution dépend des modules de devis, paiement et livraison.
 
 Pour chaque demande : identifiant, liens et médias, références, quantité, variante, prix, devise, durée de validité de devis, frais de service, commentaire, options, statut et historique. Offres comparables par fournisseur, prix, délai, qualité des informations disponibles. Panier et liste de souhaits distincts. Notifications de changement d'état. Prévoir le téléchargement de factures et reçus.
 

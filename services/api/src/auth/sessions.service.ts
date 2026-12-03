@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { nonAuthentifie } from '../commun/erreurs.js';
+import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { empreinteJeton, genererJetonOpaque } from '../securite/codes.js';
 import { DUREE_ACCES_S, DUREE_RAFRAICHISSEMENT_MS, type Portee, signerAcces } from '../securite/jetons.js';
@@ -67,8 +68,11 @@ export class SessionsService {
     });
   }
 
-  async fermerToutes(utilisateurId: string): Promise<void> {
-    await this.prisma.session.updateMany({
+  async fermerToutes(
+    utilisateurId: string,
+    base: Pick<Prisma.TransactionClient, 'session'> = this.prisma,
+  ): Promise<void> {
+    await base.session.updateMany({
       where: { utilisateurId, revoqueLe: null },
       data: { revoqueLe: new Date() },
     });
