@@ -1,5 +1,7 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
+import { FinanceController } from './admin/finance.controller.js';
+import { DropshippingController } from './commandes/dropshipping.controller.js';
 import { UtilisateursAdminController } from './admin/utilisateurs.controller.js';
 import { AuditModule } from './audit/audit.module.js';
 import { AuthController } from './auth/auth.controller.js';
@@ -25,7 +27,15 @@ export class AppModule {
       module: AppModule,
       global: true,
       imports: [PrismaModule, AuditModule, NotificationsModule],
-      controllers: [SanteController, PaysController, AuthController, ComptesController, UtilisateursAdminController],
+      controllers: [
+        SanteController,
+        PaysController,
+        AuthController,
+        ComptesController,
+        UtilisateursAdminController,
+        FinanceController,
+        DropshippingController,
+      ],
       providers: [
         { provide: CONFIGURATION, useValue: config },
         { provide: CLES, useValue: creerCles(config) },

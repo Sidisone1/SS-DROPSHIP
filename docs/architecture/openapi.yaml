@@ -951,7 +951,7 @@ paths:
     put:
       tags: [admin]
       operationId: changerRoles
-      summary: Attribuer les rôles d'un utilisateur, avec audit (US-AUT-07)
+      summary: Attribuer les rôles délégués (administrateur principal uniquement, avec audit)
       parameters: [{ $ref: '#/components/parameters/Id' }]
       requestBody:
         required: true
@@ -964,7 +964,7 @@ paths:
                 roles:
                   type: array
                   minItems: 1
-                  items: { type: string, enum: [client, agent_achat, agent_entrepot, logistique, support, comptable, admin] }
+                  items: { type: string, enum: [client, agent_achat, agent_entrepot, logistique, support, comptable] }
       responses:
         '200': { description: Rôles mis à jour. }
         '403': { $ref: '#/components/responses/Interdit' }
@@ -1132,6 +1132,60 @@ paths:
                         referencePrestataire: { type: string }
                         montantLedger: { $ref: '#/components/schemas/Montant' }
                         montantPrestataire: { $ref: '#/components/schemas/Montant' }
+        '403': { $ref: '#/components/responses/Interdit' }
+
+  /moi/commandes-dropshipping:
+    get:
+      operationId: listerMesCommandesDropshipping
+      summary: Afficher les 50 dernières commandes pour un destinataire du client connecté
+      responses:
+        '200': { description: Commandes et coordonnées de livraison. }
+        '403': { $ref: '#/components/responses/Interdit' }
+    post:
+      operationId: commanderPourUnDestinataire
+      summary: Enregistrer une commande en attente de devis pour un destinataire tiers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cle, lien, produit, quantite, variante, destinataire]
+              properties:
+                cle: { type: string, format: uuid, description: Clé réutilisée en cas de nouvelle tentative. }
+                lien: { type: string, format: uri, maxLength: 2048 }
+                produit: { type: string, minLength: 2, maxLength: 500 }
+                quantite: { type: integer, minimum: 1, maximum: 1000 }
+                variante: { type: string, maxLength: 120 }
+                destinataire:
+                  type: object
+                  required: [nom, telephone, adresse]
+                  properties:
+                    nom: { type: string, minLength: 2, maxLength: 120 }
+                    telephone: { type: string, description: Téléphone au format E.164. }
+                    adresse: { type: string, minLength: 8, maxLength: 400 }
+      responses:
+        '201': { description: Commande enregistrée ou commande identique déjà enregistrée. }
+        '403': { $ref: '#/components/responses/Interdit' }
+        '409': { description: Clé déjà utilisée avec une saisie différente. }
+        '422': { description: Saisie invalide. }
+  /admin/commandes-dropshipping:
+    get:
+      tags: [admin]
+      operationId: listerCommandesDropshippingAdmin
+      summary: Afficher les commandes à livrer à un tiers (admin, achat ou logistique)
+      responses:
+        '200': { description: Les 50 dernières commandes et leurs coordonnées de livraison. }
+        '403': { $ref: '#/components/responses/Interdit' }
+  /admin/finance:
+    get:
+      tags: [admin]
+      operationId: listerMouvementsWallet
+      summary: Consulter les mouvements comptabilisés des wallets principaux (admin ou comptable)
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1, maximum: 100000, default: 1 } }
+      responses:
+        '200': { description: Mouvements paginés avec montant signé en unité mineure (chaîne décimale). }
         '403': { $ref: '#/components/responses/Interdit' }
 
 components:

@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 export interface EntreeAudit {
@@ -32,8 +33,11 @@ export function masquerSensible(valeur: unknown): unknown {
 export class AuditService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async journaliser(entree: EntreeAudit): Promise<void> {
-    await this.prisma.journalAudit.create({
+  async journaliser(
+    entree: EntreeAudit,
+    base: Pick<Prisma.TransactionClient, 'journalAudit'> = this.prisma,
+  ): Promise<void> {
+    await base.journalAudit.create({
       data: {
         acteurId: entree.acteurId,
         roleActeur: entree.roleActeur ?? null,

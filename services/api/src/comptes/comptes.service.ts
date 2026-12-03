@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { PARRAINAGE_PAR_DEFAUT_XOF } from '@ss-dropship/types';
 import { randomBytes } from 'node:crypto';
 import { AuditService } from '../audit/audit.service.js';
-import { introuvable, invalide, nonAuthentifie } from '../commun/erreurs.js';
+import { interdit, introuvable, invalide, nonAuthentifie } from '../commun/erreurs.js';
 import { CONFIGURATION, type Configuration } from '../config.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { SessionsService } from '../auth/sessions.service.js';
@@ -37,6 +37,7 @@ export class ComptesService {
       pays: u.paysCode,
       langue: u.langue,
       roles: u.roles,
+      adminPrincipal: u.adminPrincipal,
       mfaActive: u.mfaActive,
       preferencesNotification: u.preferencesNotification ?? {},
     };
@@ -162,6 +163,8 @@ export class ComptesService {
     if (!(await verifierMotDePasse(u.motDePasseHash, motDePasse))) {
       throw nonAuthentifie('mot_de_passe_invalide', 'Mot de passe incorrect.');
     }
+    if (u.adminPrincipal)
+      throw interdit('suppression_admin_principal', 'Le compte administrateur principal est protégé.');
     await this.prisma.$transaction([
       this.prisma.adresse.deleteMany({ where: { utilisateurId } }),
       this.prisma.utilisateur.update({

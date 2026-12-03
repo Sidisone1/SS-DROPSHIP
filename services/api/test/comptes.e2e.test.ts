@@ -1,10 +1,12 @@
 import 'reflect-metadata';
+import { randomUUID } from 'node:crypto';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module.js';
 import { configurer } from '../src/application.js';
+import { SessionsService } from '../src/auth/sessions.service.js';
 import { LimitesService } from '../src/auth/limites.service.js';
 import { lireConfiguration } from '../src/config.js';
 import { FOURNISSEUR_NOTIFICATIONS } from '../src/notifications/notifications.service.js';
@@ -313,6 +315,7 @@ describe('personnel : double authentification obligatoire et rôles (US-AUT-07, 
         paysCode: 'ML',
         etat: 'actif',
         roles: ['admin'],
+        adminPrincipal: true,
       },
     });
     adminId = admin.id;
@@ -402,5 +405,111 @@ describe('données personnelles (US-AUT-08) et journal d audit', () => {
     expect(audit).not.toContain(MDP);
     const tracees = JSON.stringify(await prisma.notificationEnvoyee.findMany());
     for (const n of sandbox.envoyes) expect(tracees).not.toContain(`"${n.variables.code}"`);
+  });
+});
+
+describe('commandes pour un destinataire et accès comptable', () => {
+  it('persiste une seule commande, la présente aux agents habilités et isole les clients', async () => {
+    await creerCompteActif({ nom: 'Acheteur Test', telephone: '70000042' });
+    await creerCompteActif({ nom: 'Autre Acheteur', telephone: '70000043' });
+    const j = (await connecter('70000042').expect(200)).body;
+    const autre = (await connecter('70000043').expect(200)).body;
+    const auth = { Authorization: `Bearer ${j.jetonAcces}` };
+    const chemin = '/v1/moi/commandes-dropshipping';
+    const saisie = {
+      cle: randomUUID(),
+      lien: 'https://example.com/produit',
+      produit: 'Sac',
+      quantite: 2,
+      variante: 'Bleu',
+      destinataire: { nom: 'Client Test', telephone: '+22370000044', adresse: 'Bamako, quartier fictif' },
+    };
+    await http
+      .post(chemin)
+      .set(auth)
+      .send({ ...saisie, lien: 'javascript:alert(1)' })
+      .expect(422);
+    const commande = (await http.post(chemin).set(auth).send(saisie).expect(201)).body;
+    expect(commande).toMatchObject({ etat: 'devis_demande', destinataire: saisie.destinataire });
+    expect((await http.post(chemin).set(auth).send(saisie).expect(201)).body.reference).toBe(commande.reference);
+    await http
+      .post(chemin)
+      .set(auth)
+      .send({ ...saisie, quantite: 3 })
+      .expect(409);
+    expect((await http.get(chemin).set(auth).expect(200)).body).toHaveLength(1);
+    expect((await http.get(chemin).set('Authorization', `Bearer ${autre.jetonAcces}`).expect(200)).body).toEqual([]);
+    await http.get('/v1/admin/commandes-dropshipping').set(auth).expect(403);
+    await http.get('/v1/admin/finance').set(auth).expect(403);
+
+    const utilisateur = await prisma.utilisateur.findUniqueOrThrow({ where: { telephone: '+22370000042' } });
+    const agent = await prisma.utilisateur.update({
+      where: { id: utilisateur.id },
+      data: { roles: ['agent_achat'], mfaActive: true },
+    });
+    const sessionAgent = await app.get(SessionsService).ouvrir(agent, 'complet');
+    const file = await http
+      .get('/v1/admin/commandes-dropshipping')
+      .set('Authorization', `Bearer ${sessionAgent.jetonAcces}`)
+      .expect(200);
+    expect(file.body[0].reference).toBe(commande.reference);
+
+    const compte = await prisma.compteWallet.findFirstOrThrow({
+      where: { utilisateurId: agent.id, type: 'client_principal' },
+    });
+    const prestation = await prisma.compteWallet.create({ data: { type: 'systeme_prestataire', devise: 'XOF' } });
+    await prisma.transactionLedger.create({
+      data: {
+        type: 'recharge',
+        cleIdempotence: randomUUID(),
+        libelle: 'Dépôt de test',
+        ecritures: {
+          create: [
+            { compteId: compte.id, montant: 2000n, devise: 'XOF' },
+            { compteId: prestation.id, montant: -2000n, devise: 'XOF' },
+          ],
+        },
+      },
+    });
+    await prisma.transactionLedger.create({
+      data: {
+        type: 'retrait',
+        cleIdempotence: randomUUID(),
+        libelle: 'Retrait de test',
+        ecritures: {
+          create: [
+            { compteId: compte.id, montant: -500n, devise: 'XOF' },
+            { compteId: prestation.id, montant: 500n, devise: 'XOF' },
+          ],
+        },
+      },
+    });
+    const comptable = await prisma.utilisateur.update({ where: { id: agent.id }, data: { roles: ['comptable'] } });
+    await http.get('/v1/admin/finance').set('Authorization', `Bearer ${sessionAgent.jetonAcces}`).expect(403);
+    const sessionComptable = await app.get(SessionsService).ouvrir(comptable, 'complet');
+    const authComptable = { Authorization: `Bearer ${sessionComptable.jetonAcces}` };
+    const finance = await http.get('/v1/admin/finance').set(authComptable).expect(200);
+    expect(finance.body.mouvements).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ montant: '2000', transaction: expect.objectContaining({ type: 'recharge' }) }),
+        expect.objectContaining({ montant: '-500', transaction: expect.objectContaining({ type: 'retrait' }) }),
+      ]),
+    );
+    await http.get('/v1/admin/commandes-dropshipping').set(authComptable).expect(403);
+    await http.get('/v1/admin/utilisateurs').set(authComptable).expect(403);
+    await http
+      .put(`/v1/admin/utilisateurs/${agent.id}/roles`)
+      .set(authComptable)
+      .send({ roles: ['admin'] })
+      .expect(403);
+
+    const adminDelegue = await prisma.utilisateur.update({ where: { id: agent.id }, data: { roles: ['admin'] } });
+    const sessionAdmin = await app.get(SessionsService).ouvrir(adminDelegue, 'complet');
+    const refus = await http
+      .put(`/v1/admin/utilisateurs/${agent.id}/roles`)
+      .set('Authorization', `Bearer ${sessionAdmin.jetonAcces}`)
+      .send({ roles: ['comptable'] })
+      .expect(403);
+    expect(refus.body.code).toBe('admin_principal_requis');
   });
 });

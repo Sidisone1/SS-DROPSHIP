@@ -30,24 +30,36 @@ export class GardeAuth implements CanActivate {
 
     const session = await this.prisma.session.findUnique({
       where: { id: contenu.sid },
-      select: { revoqueLe: true, expireLe: true, utilisateur: { select: { etat: true, roles: true } } },
+      select: {
+        revoqueLe: true,
+        expireLe: true,
+        utilisateur: { select: { etat: true, roles: true, adminPrincipal: true, mfaActive: true } },
+      },
     });
     if (!session || session.revoqueLe || session.expireLe < new Date() || session.utilisateur.etat !== 'actif') {
       throw nonAuthentifie('session_invalide', 'Votre session a expiré. Reconnectez-vous.');
     }
 
-    if (contenu.portee === 'configuration_mfa' && !this.reflecteur.getAllAndOverride<boolean>(CLE_PORTEE_MFA, cibles)) {
+    const roles = session.utilisateur.roles;
+    const portee =
+      roles.some((role) => role !== 'client') && !session.utilisateur.mfaActive ? 'configuration_mfa' : contenu.portee;
+    if (portee === 'configuration_mfa' && !this.reflecteur.getAllAndOverride<boolean>(CLE_PORTEE_MFA, cibles)) {
       throw interdit('mfa_a_configurer', 'Activez la double authentification pour accéder au back-office.');
     }
 
     // Les rôles sont relus en base : un retrait de rôle s'applique immédiatement.
-    const roles = session.utilisateur.roles as string[];
     const exiges = this.reflecteur.getAllAndOverride<string[]>(CLE_ROLES, cibles);
-    if (exiges?.length && !exiges.some((r) => roles.includes(r))) {
+    if (exiges?.length && !exiges.some((r) => roles.some((role) => role === r) && contenu.roles.includes(r))) {
       throw interdit('role_insuffisant', 'Votre rôle ne permet pas cette action.');
     }
 
-    req.utilisateur = { id: contenu.sub, roles, portee: contenu.portee, sessionId: contenu.sid };
+    req.utilisateur = {
+      id: contenu.sub,
+      roles,
+      portee,
+      adminPrincipal: session.utilisateur.adminPrincipal,
+      sessionId: contenu.sid,
+    };
     return true;
   }
 }
