@@ -21,7 +21,12 @@ const MDP = 'Bamako-2027!';
 
 beforeAll(async () => {
   base = await demarrerBase();
-  const config = lireConfiguration({ NODE_ENV: 'test', DATABASE_URL: base.url, DB_POOL_MAX: '1', URL_WEB: 'https://ssdropship.com' });
+  const config = lireConfiguration({
+    NODE_ENV: 'test',
+    DATABASE_URL: base.url,
+    DB_POOL_MAX: '1',
+    URL_WEB: 'https://ssdropship.com',
+  });
   const module = await Test.createTestingModule({ imports: [AppModule.avec(config)] }).compile();
   app = configurer(module.createNestApplication({ logger: false }));
   await app.init();
@@ -35,13 +40,24 @@ afterAll(async () => {
   await base?.arreter();
 });
 
-beforeEach(() => { limites.vider(); });
+beforeEach(() => {
+  limites.vider();
+});
 
 describe('inscription multi-contact', () => {
   it('accepte téléphone ET email, envoie code par SMS si canalVerification=telephone', async () => {
     const r = await http
       .post('/v1/auth/inscription')
-      .send({ nom: 'Doubly SMS', telephone: '70 11 22 33', email: 'sms@exemple.ml', pays: 'ML', motDePasse: MDP, motDePasseConfirmation: MDP, cguAcceptees: true, canalVerification: 'telephone' })
+      .send({
+        nom: 'Doubly SMS',
+        telephone: '70 11 22 33',
+        email: 'sms@exemple.ml',
+        pays: 'ML',
+        motDePasse: MDP,
+        motDePasseConfirmation: MDP,
+        cguAcceptees: true,
+        canalVerification: 'telephone',
+      })
       .expect(201);
     expect(r.body.canalVerification).toBe('sms');
     expect(sandbox.dernierCode(r.body.utilisateurId)).toBeTruthy();
@@ -50,7 +66,16 @@ describe('inscription multi-contact', () => {
   it('accepte téléphone ET email, envoie code par email si canalVerification=email', async () => {
     const r = await http
       .post('/v1/auth/inscription')
-      .send({ nom: 'Doubly Email', telephone: '70 44 55 66', email: 'mail@exemple.ml', pays: 'ML', motDePasse: MDP, motDePasseConfirmation: MDP, cguAcceptees: true, canalVerification: 'email' })
+      .send({
+        nom: 'Doubly Email',
+        telephone: '70 44 55 66',
+        email: 'mail@exemple.ml',
+        pays: 'ML',
+        motDePasse: MDP,
+        motDePasseConfirmation: MDP,
+        cguAcceptees: true,
+        canalVerification: 'email',
+      })
       .expect(201);
     expect(r.body.canalVerification).toBe('email');
   });
@@ -65,7 +90,15 @@ describe('inscription multi-contact', () => {
   it('utilise SMS par défaut si les deux contacts sont fournis sans préférence', async () => {
     const r = await http
       .post('/v1/auth/inscription')
-      .send({ nom: 'Defaut Canal', telephone: '70 77 88 99', email: 'defaut@exemple.ml', pays: 'ML', motDePasse: MDP, motDePasseConfirmation: MDP, cguAcceptees: true })
+      .send({
+        nom: 'Defaut Canal',
+        telephone: '70 77 88 99',
+        email: 'defaut@exemple.ml',
+        pays: 'ML',
+        motDePasse: MDP,
+        motDePasseConfirmation: MDP,
+        cguAcceptees: true,
+      })
       .expect(201);
     expect(r.body.canalVerification).toBe('sms');
   });

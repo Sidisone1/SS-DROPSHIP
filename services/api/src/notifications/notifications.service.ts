@@ -35,9 +35,10 @@ export class NotificationsService {
     canalForce?: 'sms' | 'email',
   ): Promise<'sms' | 'email'> {
     const canal = canalForce ?? (utilisateur.telephone ? 'sms' : 'email');
-    const contact = canal === 'sms'
-      ? (utilisateur.telephone ?? utilisateur.email ?? '')
-      : (utilisateur.email ?? utilisateur.telephone ?? '');
+    const contact =
+      canal === 'sms'
+        ? (utilisateur.telephone ?? utilisateur.email ?? '')
+        : (utilisateur.email ?? utilisateur.telephone ?? '');
     if (!this.disponible(canal)) throw canalIndisponible();
     let referenceEnvoi: string;
     try {

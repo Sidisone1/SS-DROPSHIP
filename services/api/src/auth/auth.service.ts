@@ -63,11 +63,7 @@ export class AuthService {
 
     // Choisir le canal de vérification : préférence explicite si les deux contacts sont fournis, sinon auto.
     const canalPrefere: 'telephone' | 'email' =
-      telephone && email
-        ? (d.canalVerification ?? 'telephone')
-        : telephone
-          ? 'telephone'
-          : 'email';
+      telephone && email ? (d.canalVerification ?? 'telephone') : telephone ? 'telephone' : 'email';
     if (!this.notifications.disponible(canalPrefere === 'telephone' ? 'sms' : 'email')) throw canalIndisponible();
     const faiblesse = verifierRobustesse(d.motDePasse);
     if (faiblesse) throw invalide(faiblesse, { champs: { motDePasse: 'faible' } });
@@ -151,7 +147,8 @@ export class AuthService {
       orderBy: { creeLe: 'desc' },
       select: { objet: true },
     });
-    const objetCanal = (codeEnAttente?.objet as 'telephone' | 'email' | undefined) ?? (u.telephone ? 'telephone' : 'email');
+    const objetCanal =
+      (codeEnAttente?.objet as 'telephone' | 'email' | undefined) ?? (u.telephone ? 'telephone' : 'email');
     await this.codes.consommer(u.id, objetCanal, code);
     await this.prisma.utilisateur.update({ where: { id: u.id }, data: { etat: 'actif' } });
     await this.audit.journaliser({
@@ -170,7 +167,8 @@ export class AuthService {
       orderBy: { creeLe: 'desc' },
       select: { objet: true },
     });
-    const objetCanal = (codeEnAttente?.objet as 'telephone' | 'email' | undefined) ?? (u.telephone ? 'telephone' : 'email');
+    const objetCanal =
+      (codeEnAttente?.objet as 'telephone' | 'email' | undefined) ?? (u.telephone ? 'telephone' : 'email');
     return this.codes.emettre(u, objetCanal);
   }
 
