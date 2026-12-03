@@ -29,7 +29,10 @@ export default async function Inscription({ searchParams }: { searchParams: Prom
               ))}
             </select>
           </label>
-          <p className="note">Renseignez au moins un contact. Si vous renseignez les deux, choisissez comment recevoir votre code de vérification.</p>
+          <p className="note">
+            Renseignez au moins un contact. Si vous renseignez les deux, choisissez comment recevoir votre code de
+            vérification.
+          </p>
           <label>
             {t('auth.champ.telephone')}
             <input name="telephone" type="tel" autoComplete="tel" placeholder="+223 …" />

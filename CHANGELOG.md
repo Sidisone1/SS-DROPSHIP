@@ -201,3 +201,7 @@
   (devenu `PasserelleHttps`), `SS_OTP_PEPPER` (remplacé par une clé dérivée d'`APP_SECRET`). Leurs cas de test ont été
   repris (`test/passerelle-https.test.ts`, `test/parrainage-recompense.test.ts`, `packages/types/src/inscription.test.ts`).
 - Tests API : 82 (dont 21 de bout en bout sur PostgreSQL embarqué) + 10 tests de base.
+
+## 2026-12-03 — Vérification de l’inscription
+
+- Applique le formatage Biome aux quatre fichiers signalés par GitHub Actions autour de l’inscription et de ses tests.
