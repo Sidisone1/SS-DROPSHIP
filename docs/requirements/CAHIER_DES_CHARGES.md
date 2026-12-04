@@ -111,3 +111,12 @@ Source publique : https://www.sd-aircargo.com/ . Extensions candidates à compar
 Appliquer la palette de SS DROPSHIP et réutiliser les icônes de la [collection Bogolan](https://github.com/Sidisone1/ICONESBOGOLAN) pour les services, les catégories et les actions. Utiliser les modèles de navigation et d’interaction du [Toolkit](https://github.com/Sidisone1/Toolkit). Prévoir des photos produits et collections distinctes des icônes de navigation.
 
 Les coupons, les points et les niveaux de fidélité vus dans les captures deviennent des options à arbitrer. Toute activation exige des règles validées d’attribution, d’éligibilité, d’expiration et d’audit. Les parcours d’achat et de logistique de la démonstration utilisent des données fictives. Les intégrations de production restent régies par les sections précédentes.
+
+### 15.1. Parcours détaillés des nouvelles captures
+
+- **Boutique** · Collections éditoriales, catégories horizontales sur mobile, recherche, tri et affichage progressif. Le tri par prix se base sur des prix publiés et comparables. Les articles sans prix restent identifiés « Sur devis ».
+- **Panier** · Sélection globale et par groupe, quantité adaptée aux commandes par lot, variante et note persistantes, estimation et transmission des seules lignes sélectionnées au devis. En production, les groupes reposent sur l’identité vérifiée du fournisseur. La démo les regroupe par univers.
+- **Expédition** · Parcours en quatre étapes avec adresse communiquée par l’équipe, déclaration du suivi local, réception en entrepôt et devis de réexpédition. Plusieurs références par dossier, justificatifs et historique client sont à raccorder au serveur. Le MVP conserve la règle du colis fermé.
+- **Mes colis** · Filtres par statut, référence, pays, service de transport et dates. Fiche avec contenu déclaré, poids, volume, frais le cas échéant et informations de suivi. La réception est confirmable seulement pour un colis expédié. En production, les droits d’accès et la transition sont vérifiés côté serveur.
+- **Espace Moi** · Commandes, colis, services et préférences. Coupons, niveaux, abonnements, revente et paiements automatiques restent soumis aux décisions métier et aux conditions commerciales du projet.
+- **Application installable** · Installation web avec icône Bogolan et ouverture en mode autonome. Tester les parcours sur téléphone, tablette et ordinateur. Les commandes, paiements et événements transporteurs de la version de démonstration sont fictifs.
