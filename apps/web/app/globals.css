@@ -274,3 +274,33 @@ h3 {
   margin: 0;
   font-weight: 700;
 }
+
+.banniere-accueil {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 16px;
+  padding: clamp(12px, 3vw, 24px);
+  background: var(--ss-nuit);
+  color: var(--ss-blanc);
+  border-radius: 14px;
+  text-decoration: none;
+}
+.banniere-accueil div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.banniere-accueil :is(h2, p) {
+  margin: 5px 0;
+  color: inherit;
+}
+.banniere-accueil img {
+  width: clamp(66px, 22vw, 112px);
+  height: auto;
+  flex: none;
+  object-fit: contain;
+}
+.banniere-accueil span {
+  text-decoration: underline;
+}

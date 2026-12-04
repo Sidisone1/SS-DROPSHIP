@@ -39,6 +39,7 @@ enum Role {
   logistique
   support
   comptable
+  marketing
   admin
 }
 

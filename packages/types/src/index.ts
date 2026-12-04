@@ -6,3 +6,4 @@ export * from './options.ts';
 export type * from './prestataires.ts';
 export * from './inscription.ts';
 export * from './roles.ts';
+export * from './banniere.ts';
