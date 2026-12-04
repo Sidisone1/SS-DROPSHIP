@@ -1,6 +1,7 @@
 import { variablesCss } from '@ss-dropship/ui';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { PiedDePage } from '../composants/Assistance';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -18,7 +19,10 @@ export default function Layout({ children }: { children: ReactNode }) {
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: contenu statique généré par nos tokens. */}
         <style dangerouslySetInnerHTML={{ __html: variablesCss() }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <PiedDePage />
+      </body>
     </html>
   );
 }

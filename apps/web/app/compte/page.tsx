@@ -1,6 +1,7 @@
 import { traducteur } from '@ss-dropship/i18n';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { AssistanceCompte } from '../../composants/Assistance';
 import { BoutonCopier } from '../../composants/BoutonCopier';
 import { EnTete } from '../../composants/EnTete';
 import { Icone } from '../../composants/Icone';
@@ -44,7 +45,7 @@ export default async function Compte() {
         <p>
           <Link href="/commandes-dropshipping">Commander pour un client</Link>
         </p>
-        <section className="carte">
+        <section className="carte" id="parrainage">
           <h2 className="ligne">
             <Icone nom="gift" libelle="" taille={40} /> {t('compte.parrainage')}
           </h2>
@@ -83,6 +84,7 @@ export default async function Compte() {
             </button>
           </form>
         </section>
+        <AssistanceCompte />
       </main>
     </>
   );

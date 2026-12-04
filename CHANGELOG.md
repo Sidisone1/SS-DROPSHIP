@@ -1,5 +1,11 @@
 # Historique des mises à jour
 
+## 2026-12-04 — Assistance du site client
+
+- Ouverture du centre d’aide depuis le chat flottant et ajout de quatre liens texte dans le pied de page.
+- Raccourcis du compte sur téléphone, dont « Colis non identifié » à droite de « Parrainage ».
+- FAQ interactive et assistant guidé. La recherche de colis, les réclamations et la messagerie avec un agent restent à raccorder.
+
 ## 2026-12-03 — Commandes pour un tiers et délégation admin
 
 - Enregistrement des commandes pour un destinataire tiers et consultation côté acheteur et back-office.
