@@ -56,6 +56,11 @@ Pour chaque demande : identifiant, liens et médias, références, quantité, va
 ## 6. Fournisseurs et catalogue
 Annuaire fournisseur client (local et international) filtrable par type, marché, zone, délais, prix et catégorie; fiches fournisseurs validées par l'Admin. Produits mis en avant, plus achetés et promotions pilotés depuis le back-office. Éviter les fausses évaluations et les prix simulés non signalés.
 
+### 6.1 Boutique SS DROPSHIP — décision du 04/12/2026
+Module Boutique accessible aux clients depuis la navigation. Afficher les produits publiés par SS DROPSHIP, leurs aperçus et fiches, prix, disponibilité et actions d'achat. Le back-office permet aux agents autorisés d'ajouter, modifier, publier, masquer et retirer les produits, avec contrôle des permissions et audit.
+Fonctions proposées à détailler : catégories, recherche et filtres, photos/vidéos, variantes, stocks, favoris, panier, promotions et suivi des commandes. Réutiliser les modules de commande, paiement et logistique existants ; vérifier les prix et disponibilités côté serveur. Interfaces responsives téléphone, tablette et ordinateur, charte et icônes Bogolan.
+Une comparaison avec l'application de référence que le propriétaire transmettra permettra de sélectionner les fonctionnalités complémentaires pertinentes, sans copier ses actifs propriétaires. Référence et extensions à confirmer après inspection.
+
 ## 7. Entrepôt : MVP et options ultérieures
 Lors de la réception, le personnel enregistre : identifiant de colis, client, commande, transporteur, tracking, date, photos **du colis extérieur** si nécessaires, poids, dimensions, volume, état extérieur, emplacement et anomalies.
 
