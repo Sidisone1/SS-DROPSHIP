@@ -92,3 +92,6 @@ Un client peut s'inscrire avec code parrain, trouver ou demander un produit, obt
 
 ## 13. Points ouverts
 Monétisation exacte, frais et taux par pays, contrats fournisseurs/transitaires, disponibilité officielle des moyens de paiement, accès APIs logistiques, politique retours et couverture juridique multi-pays, niveau final de personnalisation navigation. Ne pas présenter ces choix comme finalisés.
+
+## 14. Benchmark SD AIR CARGO / SD SUGU — 04/12/2026
+Source publique : https://www.sd-aircargo.com/ . Extensions candidates à comparer au code existant avant implémentation : suivi public par numéro avec données minimales, recherche de colis sans nom et réclamation authentifiée avec preuve et validation agent, notifications SMS logistiques, calculateur kg/m³, adresses d'entrepôts copiables, restrictions par mode de transport, paiement anticipé ou au retrait, livraison à domicile. Réutiliser les modules existants et conserver la règle MVP du carton non ouvert. Boutique administrée par SS DROPSHIP confirmée ; revente par les clients inspirée de SD SUGU à arbitrer séparément (modération, commissions, litiges). Ne pas reprendre les tarifs, délais, marques ou actifs du concurrent comme données propres. Interfaces privées du concurrent non auditées ; implémentation et tests non réalisés dans cette mise à jour documentaire.
