@@ -145,3 +145,8 @@ Le [comparateur JadeShip](https://www.jadeship.com/agents/comparison), son [outi
 - Placer la recherche « Un produit, un lien… » sur toute la largeur au-dessus de la bannière. La bannière « Vos achats à l’international » associe le panneau bleu nuit à gauche et la photo originale du colis ouvert à droite. Conserver les accès par image et par lien.
 - Vérifier le parcours de saisie d’un mot-clé et d’un lien HTTPS, ainsi que l’absence de débordement dans les cadres. Le modèle Accueil Téléphone déjà validé reste sa référence.
 - **Ajustement de l’accueil grand écran** · Dans le bandeau supérieur, placer uniquement le symbole officiel SS DROPSHIP dans une zone blanche arrondie en haut à gauche, face au sélecteur de langue à droite. Les onglets occupent une rangée séparée juste en dessous. Sous la bannière, une carte carrée « Wallet » occupe la largeur des deux anciennes cartes. Ouvrir Wallet pour accéder à la recharge et au retrait.
+
+### 15.5. Accueil et Services d’après les captures annotées — 04/12/2026
+
+- Téléphone. Remplacer la grille de liens en tête de page par deux carrousels de bas de page, « Rubriques » et « Raccourcis ». Sur Plus de services, présenter la recherche avant les catégories repliables. Les cartes des catégories se parcourent par glissement ou avec les commandes du carrousel. Les pages Téléphone de référence conservent le volet Liens et services pour les accès secondaires.
+- Tablette et ordinateur. Dans le bandeau du haut, afficher le symbole officiel suivi de « SS DROPSHIP ». Retirer les accès Moi et Assistance de la rangée principale et les rendre disponibles dans le menu. Remplacer le grand bloc Wallet sous la bannière par un carrousel de cartes de même gabarit. Wallet reste dans la navigation principale.
