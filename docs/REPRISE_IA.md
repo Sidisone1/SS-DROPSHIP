@@ -6,6 +6,20 @@ des conversations.
 
 ---
 
+## 04/12/2026 — Assistance du site client
+
+Branche `feat/assistance-web-responsive`. Le bouton flottant, les liens de pied de page et les raccourcis du
+compte ouvrent le centre d’aide, la FAQ, la rubrique prévue ou le bloc de parrainage. Le quatrième raccourci
+reprend « Colis non identifié » du modèle téléphone. La grille mobile est isolée du rendu tablette et ordinateur.
+
+Pour la recette, ouvrir `/support`, dérouler une question puis suivre chaque lien du pied de page. Sur téléphone,
+ouvrir le compte avec une session de test et vérifier la grille 2 × 2 et le lien vers son code de parrainage.
+Validation locale : lint, typage, compilation web et 8 tests. Parcours Chromium à 320, 390, 599, 600, 768 et
+1440 px, avec réponses API de recette pour le compte. Prisma a bloqué la vérification complète du monorepo
+au téléchargement du moteur.
+
+Les prochains raccordements concernent le canal de messagerie, la recherche/réclamation de colis et le dépôt de litige.
+
 ## 03/12/2026 — Commandes pour un tiers et délégation admin
 
 Branche `feat/dropshipping-roles`. Le site client propose **Mon compte → Commander pour un client**.

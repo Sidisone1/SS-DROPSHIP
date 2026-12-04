@@ -75,6 +75,29 @@ export const fr = {
   'compte.parrainage.regle':
     'Recevez {taux} des frais de service des commandes livrées de vos filleuls pendant {duree} mois.',
 
+  'assistance.titre': 'Assistance',
+  'assistance.avantages': 'Assistance et avantages',
+  'assistance.centre': 'Centre d’aide',
+  'assistance.chat': 'Chat d’assistance',
+  'assistance.chat.intro': 'Assistant guidé. Choisissez un sujet pour afficher la marche à suivre.',
+  'assistance.faq': 'FAQ',
+  'assistance.faq.modes.question': 'Comment demander un achat ?',
+  'assistance.faq.modes.reponse':
+    'Vous pouvez transmettre un lien, demander une recherche de produit ou demander une recherche avec négociation.',
+  'assistance.faq.entrepot.question': 'Mon carton est-il ouvert à l’entrepôt ?',
+  'assistance.faq.entrepot.reponse': 'Le carton d’origine est expédié fermé. Les contrôles portent sur son extérieur.',
+  'assistance.faq.parrainage.question': 'Où retrouver mon code de parrainage ?',
+  'assistance.faq.parrainage.reponse':
+    'Ouvrez la rubrique Parrainage de votre compte pour copier votre code ou votre lien.',
+  'assistance.colis': 'Colis non identifié',
+  'assistance.colis.consignes':
+    'Gardez le numéro de suivi du transporteur, la référence de commande et une photo lisible de l’étiquette extérieure.',
+  'assistance.colis.disponibilite': 'La recherche et la réclamation de colis en ligne sont en préparation.',
+  'assistance.litiges': 'Litiges et retours',
+  'assistance.litiges.consignes':
+    'Gardez la référence de commande, une description du problème et les photos du colis si vous en avez.',
+  'assistance.litiges.disponibilite': 'Le dépôt et le suivi des demandes en ligne sont en préparation.',
+
   'options.bientot': 'Bientôt disponible',
 
   'wallet.solde': 'Solde',

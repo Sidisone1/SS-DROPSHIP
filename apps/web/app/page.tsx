@@ -61,7 +61,7 @@ export default function Accueil() {
           </ul>
         </section>
       </main>
-      <a className="chat-flottant" href="/support" aria-label={t('chat.ouvrir')}>
+      <a className="chat-flottant" href="/support#assistant" aria-label={t('chat.ouvrir')}>
         <Icone nom="chat" libelle="" taille={36} />
       </a>
     </>
