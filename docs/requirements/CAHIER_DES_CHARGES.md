@@ -95,3 +95,18 @@ Monétisation exacte, frais et taux par pays, contrats fournisseurs/transitaires
 
 ## 14. Benchmark SD AIR CARGO / SD SUGU — 04/12/2026
 Source publique : https://www.sd-aircargo.com/ . Extensions candidates à comparer au code existant avant implémentation : suivi public par numéro avec données minimales, recherche de colis sans nom et réclamation authentifiée avec preuve et validation agent, notifications SMS logistiques, calculateur kg/m³, adresses d'entrepôts copiables, restrictions par mode de transport, paiement anticipé ou au retrait, livraison à domicile. Réutiliser les modules existants et conserver la règle MVP du carton non ouvert. Boutique administrée par SS DROPSHIP confirmée ; revente par les clients inspirée de SD SUGU à arbitrer séparément (modération, commissions, litiges). Ne pas reprendre les tarifs, délais, marques ou actifs du concurrent comme données propres. Interfaces privées du concurrent non auditées ; implémentation et tests non réalisés dans cette mise à jour documentaire.
+
+## 15. Registre des validations d’interface — 04/12/2026
+
+### Règle de reprise
+- Après chaque approbation de Sidi, inscrire ici la modification exacte, l’écran et le format concernés, la version ou le lien vérifiable et les contrôles effectués. Distinguer **approuvé**, **demandé / livré à vérifier** et **en attente**.
+- Repartir de la dernière version approuvée. Ne pas rétablir un ancien visuel, déplacer un élément approuvé ni modifier les autres écrans ou formats sans nouvelle demande explicite. Inspecter le rendu et tester l’action modifiée ainsi que les éléments voisins avant d’envoyer l’aperçu final.
+
+### Références approuvées à préserver
+- **Accueil téléphone** : conserver la structure approuvée avec l’accès aux services et l’onglet « Moi », ainsi que les icônes fonctionnelles Bogolan. Dans la barre du bas, l’ordre demandé depuis est « Accueil », « Wallet », « Boutique », « Panier », « Expédition », « Moi » ; les six entrées doivent rester centrées et réparties sur toute la largeur.
+- **Fiche produit, téléphone** : « Dans la même catégorie » utilise de petites vignettes non étirées, nom à côté, avec un lien vers la bonne fiche. Format des petites vignettes approuvé. Référence : [aperçu du sweat](https://ss-dropship-suivi-20-50.sidisone1.chatgpt.site/apercu-appareils.html?format=mobile&presentation=app#52?article=sweat).
+
+### Derniers choix demandés, à ne pas confondre avec une approbation de tout le rendu
+- Identité officielle fournie par Sidi : bleu, rouge, blanc et noir ; intégrer le logo de marque sans remplacer les icônes fonctionnelles Bogolan. Survol, appui et focus doivent rester lisibles et ne pas déplacer les commandes.
+- « Mes commandes » : ne pas afficher le titre dans la barre supérieure de l’écran montré ; préserver l’accès aux commandes, aux onglets et à la recherche.
+- **Icônes de l’en-tête : en attente de la capture annotée.** Retirer uniquement les icônes que Sidi barre, sur l’écran ou le format indiqué. Ne pas anticiper leur liste et ne pas supprimer les accès ailleurs.
