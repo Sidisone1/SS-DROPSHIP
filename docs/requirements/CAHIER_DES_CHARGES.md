@@ -138,3 +138,9 @@ Le [comparateur JadeShip](https://www.jadeship.com/agents/comparison), son [outi
 - **Navigation et formats** · Appliquer ces références aux vues Téléphone du site et de l’application. Placer les onglets en bas et conserver les liens de pied de page. L’accueil présente Accueil, Services, Colis et Moi. L’espace Colis présente Accueil, Boutique, Colis et Moi. Les dispositions Tablette et Ordinateur gardent leur référence actuelle.
 - **Validation** · Tester les liens, le transfert du lien produit vers le formulaire existant et la lisibilité à 320 et 390 px. Le colis affiché appartient à la démonstration. Toute modification ultérieure de ces références demande une validation.
 - **Pied de page Téléphone** · Sur Accueil et Colis, conserver les quatre onglets dans une barre compacte et réunir les raccourcis secondaires, l’index, les liens de pied de page et le partage sous « Liens et services », fermé par défaut. Les zones tactiles des onglets et du volet mesurent au moins 44 px.
+
+### 15.4. Première page Tablette et Ordinateur — 04/12/2026
+
+- Reprendre la capture validée sur l’accueil du site et dans les deux cadres. Placer le sélecteur de langue au-dessus d’un en-tête horizontal avec le logo, Accueil, Wallet, Boutique, Sourcing, Expédition, Application, Assistance, Moi, Panier et le menu des raccourcis.
+- Placer la recherche « Un produit, un lien… » sur toute la largeur au-dessus de la bannière. La bannière « Vos achats à l’international » associe le panneau bleu nuit à gauche et la photo originale du colis ouvert à droite. Conserver les accès par image et par lien.
+- Vérifier le parcours de saisie d’un mot-clé et d’un lien HTTPS, ainsi que l’absence de débordement dans les cadres. Le modèle Accueil Téléphone déjà validé reste sa référence.
