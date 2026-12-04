@@ -16,6 +16,7 @@ import { ComptesController } from './comptes/comptes.controller.js';
 import { ComptesService } from './comptes/comptes.service.js';
 import { CONFIGURATION, type Configuration } from './config.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
+import { BanniereController } from './contenu/banniere.controller.js';
 import { PaysController } from './pays/pays.controller.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { SanteController } from './sante/sante.controller.js';
@@ -34,6 +35,7 @@ export class AppModule {
         ComptesController,
         UtilisateursAdminController,
         FinanceController,
+        BanniereController,
         DropshippingController,
       ],
       providers: [

@@ -43,6 +43,51 @@ tags:
     description: "Back-office : rôles internes uniquement (E3–E10)"
 
 paths:
+  /contenu/banniere:
+    get:
+      tags: [admin]
+      operationId: lireBanniereAccueil
+      summary: Lire la bannière active, sans les données d'administration
+      security: []
+      responses:
+        '200':
+          description: Bannière active, ou banniere null.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  banniere:
+                    oneOf:
+                      - $ref: '#/components/schemas/BanniereAccueil'
+                      - type: 'null'
+  /admin/contenu/banniere:
+    get:
+      tags: [admin]
+      operationId: lireBanniereAdministration
+      summary: Lire la dernière version pour Admin ou Marketing avec session complète
+      responses:
+        '200':
+          description: Dernière version, active ou non.
+        '403':
+          description: Rôle insuffisant ou authentification renforcée à configurer.
+    put:
+      tags: [admin]
+      operationId: modifierBanniereAccueil
+      summary: Versionner et journaliser une modification (Admin ou Marketing)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BanniereAccueil'
+      responses:
+        '200':
+          description: Version enregistrée.
+        '403':
+          description: Rôle insuffisant ou authentification renforcée à configurer.
+        '422':
+          description: Champs invalides.
   # ─── Comptes (E1) ──────────────────────────────────────────────────────────
   /sante:
     get:
@@ -1242,6 +1287,17 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/Erreur' }
   schemas:
+    BanniereAccueil:
+      type: object
+      additionalProperties: false
+      required: [titre, texte, bouton, destination, visuel, active]
+      properties:
+        titre: { type: string, minLength: 1, maxLength: 64 }
+        texte: { type: string, maxLength: 130 }
+        bouton: { type: string, minLength: 1, maxLength: 36 }
+        destination: { type: string, enum: [services, inscription, connexion] }
+        visuel: { type: string, enum: [box, store, truck] }
+        active: { type: boolean }
     Erreur:
       type: object
       required: [code, message]

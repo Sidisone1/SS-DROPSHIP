@@ -1,4 +1,5 @@
 # Historique des mises à jour
+- Bannière d’accueil : édition Admin/Marketing avec session complète, versions et audit PostgreSQL, lecture active côté client.
 
 ## 2026-12-03 — Commandes pour un tiers et délégation admin
 

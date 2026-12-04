@@ -14,16 +14,39 @@ vi.mock('next/link', () => ({
   ),
 }));
 
+const { apiMock } = vi.hoisted(() => ({ apiMock: vi.fn() }));
+vi.mock('../lib/api', () => ({ appelerApi: apiMock }));
+
 const { default: Accueil } = await import('../app/page');
 const { default: Inscription } = await import('../app/inscription/page');
 
 describe('site client', () => {
   it("l'accueil présente les trois modes de commande (D-006) et le chat flottant", async () => {
-    const html = renderToStaticMarkup(<Accueil />);
+    apiMock.mockResolvedValueOnce({ ok: true, donnees: { banniere: null } });
+    const html = renderToStaticMarkup(await Accueil());
     expect(html).toContain('Commande directe');
     expect(html).toContain('Recherche de produit');
     expect(html).toContain('Recherche avec négociation');
     expect(html).toContain('Discuter avec le support');
+  });
+
+  it('la bannière publiée rend toute sa surface cliquable', async () => {
+    apiMock.mockResolvedValueOnce({
+      ok: true,
+      donnees: {
+        banniere: {
+          titre: 'Offre',
+          texte: 'Exemple',
+          bouton: 'Découvrir',
+          destination: 'services',
+          visuel: 'box',
+          active: true,
+        },
+      },
+    });
+    const html = renderToStaticMarkup(await Accueil());
+    expect(html).toMatch(/<a class="banniere-accueil" href="\/#services-achat">/);
+    expect(html).toContain('Publicité');
   });
 
   it("l'inscription contient le code de parrainage facultatif (D-005) et le Mali par défaut (D-021)", async () => {

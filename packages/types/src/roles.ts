@@ -5,4 +5,5 @@ export const ROLES_DELEGUES = {
   logistique: 'Logistique',
   support: 'Support',
   comptable: 'Comptable',
+  marketing: 'Marketing',
 } as const;

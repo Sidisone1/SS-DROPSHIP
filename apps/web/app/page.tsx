@@ -1,3 +1,5 @@
+import { type BanniereAccueil, DESTINATIONS_BANNIERE } from '@ss-dropship/types';
+import { appelerApi } from '../lib/api';
 import { traducteur } from '@ss-dropship/i18n';
 import { EnTete } from '../composants/EnTete';
 import { Icone } from '../composants/Icone';
@@ -16,7 +18,9 @@ const CATEGORIES = [
   { icone: 'cpu', libelle: 'Électronique' },
 ] as const;
 
-export default function Accueil() {
+export default async function Accueil() {
+  const r = await appelerApi<{ banniere: BanniereAccueil | null }>('/contenu/banniere');
+  const banniere = r.ok ? r.donnees.banniere : null;
   const t = traducteur('fr');
   return (
     <>
@@ -37,7 +41,18 @@ export default function Accueil() {
           </search>
         </section>
 
-        <section aria-labelledby="titre-modes">
+        {banniere && (
+          <a className="banniere-accueil" href={DESTINATIONS_BANNIERE[banniere.destination].url}>
+            <div>
+              <small>Publicité</small>
+              <h2>{banniere.titre}</h2>
+              <p>{banniere.texte}</p>
+              <span>{banniere.bouton}</span>
+            </div>
+            <Icone nom={banniere.visuel} libelle="" taille={112} />
+          </a>
+        )}
+        <section id="services-achat" aria-labelledby="titre-modes">
           <h2 id="titre-modes">{t('accueil.modes.titre')}</h2>
           <div className="grille-modes">
             {MODES.map(({ cle, icone }) => (

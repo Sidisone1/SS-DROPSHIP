@@ -33,6 +33,7 @@ export default async function TableauDeBord({
       <aside className="menu">
         <strong>SS DROPSHIP</strong>
         <nav>
+          {roles.some((r) => r === 'admin' || r === 'marketing') && <a href="/banniere">Bannière d’accueil</a>}
           {finance && <a href="#wallet">Wallet et paiements</a>}
           {dropshipping && <a href="#dropshipping">Commandes pour des clients</a>}
           {principal && <a href="#utilisateurs">Attribution des rôles</a>}
