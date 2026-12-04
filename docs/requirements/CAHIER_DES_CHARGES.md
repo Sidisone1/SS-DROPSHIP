@@ -1,6 +1,6 @@
 # SS DROPSHIP — Cahier des charges fonctionnel consolidé
 
-**Version : 17 novembre 2026 · Statut : document de référence reconstitué à partir des échanges.**
+**Version : 4 décembre 2026 · Statut : document de référence reconstitué à partir des échanges.**
 L'ancien nom de projet **Suppliers Market** a été remplacé par **SS DROPSHIP**.
 
 ## 1. Vision et marchés
@@ -18,7 +18,17 @@ Produits : électronique, informatique, jeux vidéo, téléphones, équipements 
   comptabilisés. Les autorisations sont vérifiées par l’API et les changements de rôle sont audités.
 
 ## 3. Connexion et création de compte
-Première visite : inscription, connexion, mot de passe oublié, validation de contact, réinitialisation sécurisée. Champs d'inscription habituels : nom, téléphone ou email, pays, mot de passe, confirmation, **code de parrainage facultatif**. Le code et le programme de parrainage doivent rester accessibles dans le compte une fois connecté. Prévoir un indicateur de récompenses et un historique.
+### 3.1 Inscription et accès immédiat — décision du 04/12/2026
+Inscription en deux étapes : nom et prénom, pseudo, pays, téléphone international (sélecteur de tous les indicatifs, sans restriction géographique), e-mail, ville, code de parrainage facultatif, puis mot de passe et confirmation. Connexion et récupération du mot de passe disponibles. Le compte est créé et le tableau de bord accessible immédiatement, sans vérification préalable des contacts. Le délai de vérification du téléphone et de l'e-mail est de 10 jours à compter de la création du compte, calculé côté serveur. Si l'e-mail n'est pas renseigné à l'inscription, permettre son ajout avant l'échéance. Le tableau de bord affiche les statuts séparés, le délai restant et les actions de vérification ou de report. Le traitement des comptes non vérifiés après échéance reste à arbitrer ; ne pas supprimer automatiquement les comptes.
+
+### 3.2 Vérification OTP par SMS et e-mail
+- SS DROPSHIP déclenche depuis son backend l'envoi d'un code au numéro international ou à l'adresse e-mail choisis par le titulaire, via des prestataires configurables. Le back-office autorisé peut déclencher un nouvel envoi, sans accéder au code. Les expéditeurs et la disponibilité réelle des prestataires par pays restent à valider.
+- Chaque émission génère un nouveau code aléatoire cryptographiquement sûr, distinct du code précédent et des codes actifs des autres utilisateurs ; gérer les collisions par régénération. Lier le challenge au compte, au canal, à la destination et à la finalité. Un code SMS ne valide jamais un e-mail ni le compte d'un autre utilisateur.
+- Rejeter tout code incorrect, expiré, consommé, remplacé ou associé à une autre destination. Afficher un message explicite et permettre un nouvel envoi selon les limites. Un code correct valide uniquement le contact correspondant, de façon atomique et à usage unique. Un changement de contact annule son statut vérifié et ses challenges.
+- Paramètres techniques proposés à valider : six chiffres, expiration de cinq minutes, cinq essais maximum par challenge, temporisation de renvoi et quotas par compte, destination et IP. Stocker uniquement une empreinte protégée par secret serveur, jamais le code en clair dans les journaux. Auditer les envois et résultats sans exposer les secrets ; ne jamais confondre livraison du message et validation du contact.
+- Critères d'acceptation : accès immédiat après inscription ; compteur de 10 jours persistant ; deux utilisateurs reçoivent des codes actifs distincts ; renvoi invalide l'ancien code ; rejet des codes incorrects, expirés, réutilisés ou croisés ; validation indépendante SMS/e-mail ; tests des échecs prestataires et des limites anti-abus. Aucun envoi réel ni fournisseur ne doit être déclaré opérationnel sans test.
+
+Le code et le programme de parrainage restent accessibles dans le compte connecté, avec indicateur de récompenses et historique.
 **Règle commerciale évoquée** : 5 % des frais d'abonnement du filleul pour le parrain, à préciser selon le modèle de monétisation final; ne pas activer une règle non définitivement validée sans paramétrage Admin.
 
 ## 4. Navigation de base
