@@ -1,4 +1,5 @@
 import { traducteur } from '@ss-dropship/i18n';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { appelerApi } from '../../lib/api';
 import { jetonAcces } from '../../lib/session';
@@ -27,12 +28,14 @@ export default async function TableauDeBord({
   const finance = visibles.some((m) => m.cle === 'wallet');
   const dropshipping = roles.some((role) => ['admin', 'agent_achat', 'logistique'].includes(role));
   const principal = moi.donnees.adminPrincipal && roles.includes('admin');
-  const apercus = visibles.filter((m) => m.cle !== 'wallet');
+  const transport = visibles.some((m) => m.cle === 'transport');
+  const apercus = visibles.filter((m) => !['wallet', 'transport'].includes(m.cle));
   return (
     <div className="admin">
       <aside className="menu">
         <strong>SS DROPSHIP</strong>
         <nav>
+          {transport && <Link href="/tableau-de-bord/fret">Demandes de fret</Link>}
           {finance && <a href="#wallet">Wallet et paiements</a>}
           {dropshipping && <a href="#dropshipping">Commandes pour des clients</a>}
           {principal && <a href="#utilisateurs">Attribution des rôles</a>}

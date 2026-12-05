@@ -44,6 +44,8 @@ export default async function Compte() {
         <h1>{t('compte.bonjour', { nom: profil.donnees.nom })}</h1>
         <p>
           <Link href="/commandes-dropshipping">Commander pour un client</Link>
+          <br />
+          <Link href="/fret#mes-demandes-fret">Mes demandes de fret</Link>
         </p>
         <section className="carte" id="parrainage">
           <h2 className="ligne">

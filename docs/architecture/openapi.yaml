@@ -1188,6 +1188,60 @@ paths:
         '200': { description: Mouvements paginés avec montant signé en unité mineure (chaîne décimale). }
         '403': { $ref: '#/components/responses/Interdit' }
 
+  /moi/demandes-fret:
+    get:
+      operationId: mesDemandesFret
+      summary: Lister les 50 dernières demandes appartenant au client connecté
+      responses:
+        '200': { description: Références, trajet, mesures totales et état. }
+        '403': { $ref: '#/components/responses/Interdit' }
+    post:
+      operationId: soumettreDemandeFret
+      summary: Enregistrer une demande interne sans contacter de transporteur
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cle, origine, destination, mode, transporteur, emballage, quantite, kg, longueurCm, largeurCm, hauteurCm]
+              properties:
+                cle: { type: string, format: uuid }
+                origine: { type: string, minLength: 2, maxLength: 80 }
+                destination: { type: string, minLength: 2, maxLength: 80 }
+                mode: { type: string, enum: [avion, bateau] }
+                transporteur: { type: string, enum: ['', Partenaire SS DROPSHIP, DHL, Autre transporteur] }
+                emballage: { type: string, enum: [Carton, Palette, Caisse, Autre] }
+                quantite: { type: integer, minimum: 1, maximum: 10000 }
+                kg: { type: number, minimum: 0.01 }
+                longueurCm: { type: number, minimum: 0.01 }
+                largeurCm: { type: number, minimum: 0.01 }
+                hauteurCm: { type: number, minimum: 0.01 }
+      responses:
+        '201': { description: Demande enregistrée ou répétition de la même demande. }
+        '403': { $ref: '#/components/responses/Interdit' }
+        '409': { description: Clé déjà utilisée pour une autre saisie. }
+        '422': { description: Saisie invalide. }
+  /admin/demandes-fret:
+    get:
+      operationId: fileDemandesFretAdmin
+      tags: [admin]
+      summary: Afficher les demandes à la logistique et à l’administration
+      responses:
+        '200': { description: File bornée à 50 demandes ; celles à traiter en premier. }
+        '403': { $ref: '#/components/responses/Interdit' }
+  /admin/demandes-fret/{reference}/prise-en-charge:
+    post:
+      operationId: prendreEnChargeDemandeFret
+      tags: [admin]
+      summary: Passer une demande en étude une seule fois, avec journal d’audit
+      parameters:
+        - { name: reference, in: path, required: true, schema: { type: string, pattern: '^FRET-[0-9A-F]{20}$' } }
+      responses:
+        '201': { description: Demande en étude ; aucun tarif ni message externe. }
+        '403': { $ref: '#/components/responses/Interdit' }
+        '404': { description: Référence inconnue. }
+
 components:
   securitySchemes:
     jeton:

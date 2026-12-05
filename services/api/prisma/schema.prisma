@@ -71,6 +71,7 @@ model Utilisateur {
   majLe                   DateTime   @updatedAt
   supprimeLe              DateTime?
 
+  demandesFret      DemandeFret[]
   codeParrainage     CodeParrainage?
   parrainage         Parrainage?           @relation("filleul")
   filleuls           Parrainage[]          @relation("parrain")
@@ -615,6 +616,39 @@ model OptionService {
 }
 
 // ─── Transport et livraison (E8) ─────────────────────────────────────────────
+
+enum EtatDemandeFret {
+  en_attente
+  en_etude
+}
+
+model DemandeFret {
+  id            String          @id @default(cuid(2))
+  reference     String          @unique
+  clientId      String
+  client        Utilisateur     @relation(fields: [clientId], references: [id])
+  cle           String          @db.Uuid
+  empreinte     String
+  origine       String          @db.VarChar(80)
+  destination   String          @db.VarChar(80)
+  mode          String          @db.VarChar(10)
+  transporteur  String          @db.VarChar(30)
+  emballage     String          @db.VarChar(10)
+  quantite      Int
+  kg            Float
+  longueurCm    Float
+  largeurCm     Float
+  hauteurCm     Float
+  poidsTotalKg  Float
+  volumeTotalM3 Float
+  etat          EtatDemandeFret @default(en_attente)
+  creeLe        DateTime        @default(now())
+  priseLe       DateTime?
+
+  @@unique([clientId, cle])
+  @@index([clientId, creeLe])
+  @@index([creeLe])
+}
 
 enum TypeTransporteur {
   partenaire

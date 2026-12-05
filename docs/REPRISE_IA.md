@@ -20,6 +20,12 @@ au téléchargement du moteur.
 
 Les prochains raccordements concernent le canal de messagerie, la recherche/réclamation de colis et le dépôt de litige.
 
+## 05/12/2026 — Demandes de fret côté back-office
+
+- Le client connecté peut transmettre une demande à SS DROPSHIP après calcul. La même référence apparaît dans la file **Demandes de fret** pour Administration et Logistique.
+- La prise en charge est unique et auditée. Le client voit l’état **En étude** au rechargement. Voir la [recette de la file](recette/FRET_BACK_OFFICE.md) et appliquer la migration uniquement sur une base de test autorisée.
+- L’affectation d’un transporteur, sa réponse et le retour d’un devis chiffré restent à implémenter. Ne pas activer de suivi ni de paiement.
+
 ## 05/12/2026 — Préparation du fret
 
 - Point d’entrée : site client, depuis l’accueil ou `/fret`. Voir le [guide de recette](recette/FRET_PREPARATION_V1.md).

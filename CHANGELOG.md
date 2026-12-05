@@ -1,5 +1,10 @@
 # Historique des mises à jour
 
+## 2026-12-05 — File interne de fret
+
+- Enregistrement des demandes du client après calcul et état visible dans son espace.
+- File Administration et Logistique, prise en charge unique et journal d’audit. Aucun prix, paiement ni envoi à un transporteur.
+
 ## 2026-12-05 — Préparation du fret et icônes Bogolan moderne
 
 - Site client : calcul du poids réel total et du volume CBM depuis l’accueil. Aucun devis, envoi ou paiement.
