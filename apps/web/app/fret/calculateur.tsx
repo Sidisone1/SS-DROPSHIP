@@ -1,8 +1,11 @@
 'use client';
 
 import { calculerMesuresFret } from '@ss-dropship/types';
+import Link from 'next/link';
 import { type FormEvent, useState } from 'react';
+import { Formulaire } from '../../composants/Formulaire';
 import { Icone } from '../../composants/Icone';
+import { soumettreFret } from './actions';
 
 const champs = [
   ['quantite', 'Nombre de colis', '1', '1', '10000'],
@@ -21,9 +24,10 @@ type Calcul = {
   emballage: string;
   quantite: number;
   mesures: Mesures;
+  champs: Record<string, string | number>;
 };
 
-export function CalculateurFret() {
+export function CalculateurFret({ connecte }: { connecte: boolean }) {
   const [calcul, setCalcul] = useState<Calcul | null>(null);
   const [erreur, setErreur] = useState('');
   function reinitialiser() {
@@ -43,13 +47,14 @@ export function CalculateurFret() {
       return;
     }
     const quantite = Number(lire('quantite'));
-    const mesures = calculerMesuresFret({
+    const dimensions = {
       quantite,
       kg: Number(lire('kg')),
       longueurCm: Number(lire('longueurCm')),
       largeurCm: Number(lire('largeurCm')),
       hauteurCm: Number(lire('hauteurCm')),
-    });
+    };
+    const mesures = calculerMesuresFret(dimensions);
     if (!mesures) {
       setErreur('Vérifiez les quantités, le poids et les dimensions. Ces mesures dépassent les limites du calcul.');
       return;
@@ -61,6 +66,15 @@ export function CalculateurFret() {
       transporteur: lire('transporteur') || 'Sans préférence',
       emballage: lire('emballage'),
       quantite,
+      champs: {
+        ...dimensions,
+        cle: crypto.randomUUID(),
+        origine,
+        destination,
+        mode,
+        transporteur: lire('transporteur'),
+        emballage: lire('emballage'),
+      },
     });
   }
 
@@ -162,6 +176,16 @@ export function CalculateurFret() {
           )}
         </div>
         <p className="note">Aucun tarif n’est affiché tant qu’un transporteur n’a pas répondu.</p>
+        {calcul &&
+          (connecte ? (
+            <Formulaire key={calcul.champs.cle} action={soumettreFret} bouton="Envoyer la demande à SS DROPSHIP">
+              {Object.entries(calcul.champs).map(([nom, valeur]) => (
+                <input key={nom} type="hidden" name={nom} value={valeur} />
+              ))}
+            </Formulaire>
+          ) : (
+            <Link href="/connexion">Se connecter pour envoyer une demande</Link>
+          ))}
       </section>
     </div>
   );

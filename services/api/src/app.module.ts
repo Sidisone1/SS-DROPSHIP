@@ -15,6 +15,7 @@ import { SessionsService } from './auth/sessions.service.js';
 import { ComptesController } from './comptes/comptes.controller.js';
 import { ComptesService } from './comptes/comptes.service.js';
 import { CONFIGURATION, type Configuration } from './config.js';
+import { FretController } from './fret/fret.controller.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { PaysController } from './pays/pays.controller.js';
 import { PrismaModule } from './prisma/prisma.module.js';
@@ -35,6 +36,7 @@ export class AppModule {
         UtilisateursAdminController,
         FinanceController,
         DropshippingController,
+        FretController,
       ],
       providers: [
         { provide: CONFIGURATION, useValue: config },

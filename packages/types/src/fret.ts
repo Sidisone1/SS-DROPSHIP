@@ -16,3 +16,24 @@ export function calculerMesuresFret(mesures: {
   if (![poidsTotalKg, volumeTotalM3].every((valeur) => Number.isFinite(valeur) && valeur <= 100_000_000)) return null;
   return { poidsTotalKg, volumeTotalM3 };
 }
+
+/** Données communes exposées à l’acheteur et à la logistique, sans contact privé. */
+export interface ResumeDemandeFret {
+  reference: string;
+  origine: string;
+  destination: string;
+  mode: 'avion' | 'bateau';
+  transporteur: string;
+  emballage: string;
+  quantite: number;
+  poidsTotalKg: number;
+  volumeTotalM3: number;
+  etat: 'en_attente' | 'en_etude';
+  creeLe: string;
+  priseLe: string | null;
+}
+
+export const etatsFret = {
+  en_attente: 'En attente de prise en charge',
+  en_etude: 'En étude par l’équipe SS DROPSHIP',
+} as const;
