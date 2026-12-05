@@ -20,6 +20,12 @@ au téléchargement du moteur.
 
 Les prochains raccordements concernent le canal de messagerie, la recherche/réclamation de colis et le dépôt de litige.
 
+## 05/12/2026 — Préparation du fret
+
+- Point d’entrée : site client, depuis l’accueil ou `/fret`. Voir le [guide de recette](recette/FRET_PREPARATION_V1.md).
+- L’[inventaire Sites v86](../design/mockups/INVENTAIRE_INTERACTIF_SITES_V86.md) recense 61 références numérotées ; la liste exacte des 80 évoqués reste à confirmer. La collection C est importée dans le web ; l’application native, l’admin et les moyens de paiement ne sont pas modifiés.
+- Prochain lot : transmettre une demande à un transporteur identifié et habilité, enregistrer sa réponse et actualiser l’espace client ; aucun tarif de repli, aucun envoi ni paiement réel sans validation.
+
 ## 03/12/2026 — Commandes pour un tiers et délégation admin
 
 Branche `feat/dropshipping-roles`. Le site client propose **Mon compte → Commander pour un client**.

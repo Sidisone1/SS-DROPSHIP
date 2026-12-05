@@ -1,5 +1,11 @@
 # Historique des mises à jour
 
+## 2026-12-05 — Préparation du fret et icônes Bogolan moderne
+
+- Site client : calcul du poids réel total et du volume CBM depuis l’accueil. Aucun devis, envoi ou paiement.
+- Intégration des SVG de la collection C sur les composants web existants, sans retirer les anciennes ressources.
+- Inventaire des écrans numérotés Sites v86 et guide de recette.
+
 ## 2026-12-04 — Assistance du site client
 
 - Ouverture du centre d’aide depuis le chat flottant et ajout de quatre liens texte dans le pied de page.

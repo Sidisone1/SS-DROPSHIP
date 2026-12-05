@@ -1,4 +1,5 @@
 import { traducteur } from '@ss-dropship/i18n';
+import Link from 'next/link';
 import { EnTete } from '../composants/EnTete';
 import { Icone } from '../composants/Icone';
 
@@ -48,6 +49,18 @@ export default function Accueil() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section aria-labelledby="titre-transport">
+          <h2 id="titre-transport">Transport</h2>
+          <Link className="carte ligne" href="/fret">
+            <Icone nom="ship" libelle="" taille={40} />
+            <span>
+              <strong>Fret et calcul du transport</strong>
+              <br />
+              Calculez les kilos et le volume de votre envoi.
+            </span>
+          </Link>
         </section>
 
         <section aria-label="Catégories">
