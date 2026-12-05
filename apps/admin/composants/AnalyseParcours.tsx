@@ -27,7 +27,7 @@ export function AnalyseParcours({ choix, simulation }: { choix: Filtres; simulat
           <form className="analyse-filtres" action="/tableau-de-bord/analyse" method="GET">
             <label>
               Parcours
-              <select name="parcours" defaultValue={choix.parcours}>
+              <select aria-label="Parcours" name="parcours" defaultValue={choix.parcours}>
                 <option value="lien">Commande par lien</option>
                 <option value="boutique">Boutique</option>
                 <option value="fret">Demande de fret</option>
@@ -35,7 +35,7 @@ export function AnalyseParcours({ choix, simulation }: { choix: Filtres; simulat
             </label>
             <label>
               Canal
-              <select name="canal" defaultValue={choix.canal}>
+              <select aria-label="Canal" name="canal" defaultValue={choix.canal}>
                 <option value="tous">Tous les canaux</option>
                 <option value="web">Site web</option>
                 <option value="app">Application</option>
@@ -43,7 +43,7 @@ export function AnalyseParcours({ choix, simulation }: { choix: Filtres; simulat
             </label>
             <label>
               Période de test
-              <select name="jours" defaultValue={String(choix.jours)}>
+              <select aria-label="Période de test" name="jours" defaultValue={String(choix.jours)}>
                 <option value="7">7 jours</option>
                 <option value="30">30 jours</option>
               </select>
