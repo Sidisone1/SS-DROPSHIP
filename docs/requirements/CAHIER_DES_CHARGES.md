@@ -152,3 +152,12 @@ Cette section consigne les changements demandés pour l’accueil et les résult
 ### 16.4 Captures du nouvel accueil
 
 [Téléphone](../../design/mockups/accueil-2026-12-05/accueil-telephone.jpg) · [Tablette](../../design/mockups/accueil-2026-12-05/accueil-tablette.jpg) · [Ordinateur](../../design/mockups/accueil-2026-12-05/accueil-ordinateur.jpg)
+
+### 16.5 Champs obligatoires et aperçu d’un produit par lien
+
+- Marquer les champs obligatoires par un astérisque, afficher une aide en français et bloquer la soumission d’un formulaire incomplet. La validation du navigateur signale le champ à corriger. Dans les parcours à étapes, afficher l’action suivante après la validation de l’étape en cours.
+- Dans « Recherche par lien » et « Commande directe », afficher « Coller » à côté du champ URL. Si le navigateur refuse l’accès au presse-papiers, placer le focus dans le champ et indiquer comment coller manuellement. Un lien saisi dans la recherche d’accueil dirige vers le parcours d’import.
+- « Rechercher » interroge Microlink via le serveur. Pour une fiche publique prise en charge, afficher le titre, l’image et la description disponibles, le prix lorsqu’il est détecté, et un lien vers la page marchande. L’écran de commande conserve l’URL recherchée. En cas d’échec de l’aperçu, proposer une demande manuelle. Les boutiques qui bloquent la récupération ou demandent une connexion peuvent ne fournir aucun aperçu.
+- Accepter les liens publics HTTP et HTTPS. Le serveur vérifie l’adresse et contacte l’API Microlink. Les données restent indicatives et doivent être confirmées sur le site marchand. La connexion à Microlink ne déclenche aucun achat.
+
+[Documentation Microlink](https://microlink.io/docs/api/getting-started/overview)
