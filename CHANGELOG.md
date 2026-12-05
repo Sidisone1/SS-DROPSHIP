@@ -1,5 +1,11 @@
 # Historique des mises à jour
 
+## 2026-12-05 — Refonte de la console admin et analyse
+
+- Console de travail responsive, navigation par rôle, accès direct aux files métier.
+- Analyse fictive : entonnoirs, activité quotidienne, pertes d’étape et filtres web/application.
+- Pas de suivi réel ni de prestataire connecté ; aucun changement client, financier ni de permissions.
+
 ## 2026-12-05 — File interne de fret
 
 - Enregistrement des demandes du client après calcul et état visible dans son espace.

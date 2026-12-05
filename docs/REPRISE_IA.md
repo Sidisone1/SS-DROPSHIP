@@ -6,6 +6,13 @@ des conversations.
 
 ---
 
+## 05/12/2026 — Console admin et analyse des parcours
+
+- Branche dédiée `feat/admin-analyse-parcours`, empilée sur la file de fret. Nouveau module Administration,
+  masqué aux autres rôles, démonstration de trois parcours avec filtres et données fictives.
+- [Recette, choix d’outil et garde-fous](recette/ANALYSE_PARCOURS_ADMIN.md). Avant la mesure réelle,
+  valider le mode de traitement, l’outil, le consentement, la rétention et l’environnement isolé.
+
 ## 04/12/2026 — Assistance du site client
 
 Branche `feat/assistance-web-responsive`. Le bouton flottant, les liens de pied de page et les raccourcis du
