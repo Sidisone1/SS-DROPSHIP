@@ -17,9 +17,17 @@ Produits : électronique, informatique, jeux vidéo, téléphones, équipements 
   ouvre uniquement la consultation des mouvements du wallet dans le back-office, dont les dépôts et les retraits
   comptabilisés. Les autorisations sont vérifiées par l’API et les changements de rôle sont audités.
 
+
+### 2.1 Console de pilotage et analyse des parcours (05/12/2026)
+La console Administration est distincte des interfaces client. Elle met en avant les raccourcis
+métier selon les droits et un module d’analyse agrégée, réservé à l’Administration (MFA).
+Le lot de recette couvre la commande par lien, la Boutique et les demandes de fret par canal
+(web/application) sur 7 ou 30 jours fictifs. La collecte réelle est désactivée ; ni replay,
+ni autocapture ni envoi tiers. Voir le [détail et les critères de recette](../recette/ANALYSE_PARCOURS_ADMIN.md).
+
 ## 3. Connexion et création de compte
 ### 3.1 Inscription et accès immédiat — décision du 04/12/2026
-Inscription en deux étapes : nom et prénom, pseudo, pays, téléphone international (sélecteur de tous les indicatifs, sans restriction géographique), e-mail, ville, code de parrainage facultatif, puis mot de passe et confirmation. Connexion et récupération du mot de passe disponibles. Le compte est créé et le tableau de bord accessible immédiatement, sans vérification préalable des contacts. Le délai de vérification du téléphone et de l'e-mail est de 10 jours à compter de la création du compte, calculé côté serveur. Si l'e-mail n'est pas renseigné à l'inscription, permettre son ajout avant l'échéance. Le tableau de bord affiche les statuts séparés, le délai restant et les actions de vérification ou de report. Le traitement des comptes non vérifiés après échéance reste à arbitrer ; ne pas supprimer automatiquement les comptes.
+Inscription en deux étapes : nom et prénom, pseudo, pays, téléphone international (sélecteur de tous les indicatifs, sans restriction géographique), e-mail, ville, code de parrainage facultatif, puis mot de passe et confirmation. Connexion par pseudo et mot de passe. Récupération du mot de passe prévue. Le compte est créé et le tableau de bord accessible immédiatement, sans vérification préalable des contacts. Le délai de vérification du téléphone et de l'e-mail est de 10 jours à compter de la création du compte, calculé côté serveur. Si l'e-mail n'est pas renseigné à l'inscription, permettre son ajout avant l'échéance. Le tableau de bord affiche les statuts séparés, le délai restant et les actions de vérification ou de report. Le traitement des comptes non vérifiés après échéance reste à arbitrer ; ne pas supprimer automatiquement les comptes.
 
 ### 3.2 Vérification OTP par SMS et e-mail
 - SS DROPSHIP déclenche depuis son backend l'envoi d'un code au numéro international ou à l'adresse e-mail choisis par le titulaire, via des prestataires configurables. Le back-office autorisé peut déclencher un nouvel envoi, sans accéder au code. Les expéditeurs et la disponibilité réelle des prestataires par pays restent à valider.
@@ -102,10 +110,19 @@ Source publique : https://www.sd-aircargo.com/ . Extensions candidates à compar
 - Après chaque approbation de Sidi, inscrire ici la modification exacte, l’écran et le format concernés, la version ou le lien vérifiable et les contrôles effectués. Distinguer **approuvé**, **demandé / livré à vérifier** et **en attente**.
 - Repartir de la dernière version approuvée. Ne pas rétablir un ancien visuel, déplacer un élément approuvé ni modifier les autres écrans ou formats sans nouvelle demande explicite. Inspecter le rendu et tester l’action modifiée ainsi que les éléments voisins avant d’envoyer l’aperçu final.
 
+### Validation des trois formats par Sidi — 04/12/2026
+- **Téléphone, tablette et ordinateur : visuels de l’ancien mode « Application » approuvés.** Référence de comparaison : Sites v84 (`73df0cd75c6a20cf3241b7bac53e4fc5c88b8715`). Cette validation remplace l’attente de validation tablette/ordinateur et la décision antérieure sur la disposition propre au mode Site.
+- Conserver cette présentation sur les trois formats. Utiliser un seul aperçu SS DROPSHIP, sans bascule « Site web / Application » ni libellé « Application ». Un changement d’appareil doit garder l’écran en cours ; les anciens liens d’aperçu mènent au format et à l’écran correspondants.
+- Cette approbation est visuelle ; elle ne valide ni un paiement réel ni une recette complète. Avant chaque publication, tester les trois formats et ne pas altérer un écran validé hors demande explicite.
+
+### Iconographie C « Bogolan moderne » — validée le 04/12/2026
+- **Sidi a retenu le style C pour l’ensemble de SS DROPSHIP.** Remplacer les pictogrammes 3D d’interface par des SVG : cartouche arrondi bleu marine, symbole blanc, aplat bleu en renfort et petit motif textile rose rouge. Les six dessins approuvés (Accueil, Wallet, Boutique, Panier, Expédition et Moi) sont la référence de la collection.
+- Appliquer la collection aux 61 écrans de référence et aux parcours complémentaires de l’aperçu interactif, sur téléphone, tablette et ordinateur. Conserver les libellés, les destinations, la structure validée des trois formats, le logo officiel et les photos produit. Le bloc Assistance du pied de page reste sans pictogrammes. Les anciennes ressources 3D restent des archives, pas des références pour les futurs écrans.
+
 ### Références approuvées à préserver
 - **Modèle téléphone — design validé par Sidi le 04/12/2026.** Adopter le modèle téléphone présenté comme référence de mise en page pour SS DROPSHIP. Préserver la hiérarchie des contenus, la disposition des blocs et les icônes Bogolan du modèle validé. En mode site téléphone, laisser les rubriques et raccourcis sous le contenu, avec le logo et le bouton Menu dans l’en-tête. Référence de reprise : [aperçu téléphone](https://ss-dropship-suivi-20-50.sidisone1.chatgpt.site/apercu-appareils.html?format=mobile&presentation=site#01), version Sites 78 (source `89c88e7a94c383a8fb6e8d5bd9795d4c7bbd1d40`).
 - **Icônes — interactivité à implémenter ensuite.** Toute icône présentée comme commande doit être cliquable ou tactile et ouvrir l’écran ou déclencher l’action attendue ; aucun raccourci visible ne doit rester inactif. Vérifier chaque action sur téléphone sans modifier le visuel validé. Cette validation est graphique uniquement ; elle ne valide ni l’implémentation ni la recette fonctionnelle.
-- **Tablette et ordinateur — validation en attente.** Sidi les vérifiera séparément. Ne pas leur appliquer ce modèle par défaut.
+- **Tablette et ordinateur — approuvés le 04/12/2026.** Voir la validation des trois formats ci-dessus.
 
 - **Accueil téléphone** : conserver la structure approuvée avec l’accès aux services et l’onglet « Moi », ainsi que les icônes fonctionnelles Bogolan. Dans la barre du bas, l’ordre demandé depuis est « Accueil », « Wallet », « Boutique », « Panier », « Expédition », « Moi » ; les six entrées doivent rester centrées et réparties sur toute la largeur.
 - **Fiche produit, téléphone** : « Dans la même catégorie » utilise de petites vignettes non étirées, nom à côté, avec un lien vers la bonne fiche. Format des petites vignettes approuvé. Référence : [aperçu du sweat](https://ss-dropship-suivi-20-50.sidisone1.chatgpt.site/apercu-appareils.html?format=mobile&presentation=app#52?article=sweat).
@@ -114,3 +131,41 @@ Source publique : https://www.sd-aircargo.com/ . Extensions candidates à compar
 - Identité officielle fournie par Sidi : bleu, rouge, blanc et noir ; intégrer le logo de marque sans remplacer les icônes fonctionnelles Bogolan. Survol, appui et focus doivent rester lisibles et ne pas déplacer les commandes.
 - « Mes commandes » : ne pas afficher le titre dans la barre supérieure de l’écran montré ; préserver l’accès aux commandes, aux onglets et à la recherche.
 - **En-tête Boutique — demandé et livré, aperçu à valider (04/12/2026, version 64).** Sur téléphone, tablette et ordinateur, retirer le bandeau principal et les trois raccourcis barrés (Chat, Panier, Tous les écrans) en haut de Boutique. Conserver le logo, le bouton Menu, les catégories, le chat flottant et les autres accès. Menu testé sur ordinateur ; affichage contrôlé dans les trois formats. [Aperçu Boutique](https://ss-dropship-suivi-20-50.sidisone1.chatgpt.site/apercu-appareils.html?format=mobile&presentation=site#51).
+
+## 16. Incrément du 5 décembre 2026 — accueil responsive et connexion par pseudo
+
+Cette section consigne les changements demandés pour l’accueil et les résultats du prototype. Les validations du 4 décembre restent l’historique de la maquette précédente. Le nouvel accueil et les cadres d’aperçu sont à valider visuellement.
+
+### 16.1 Accueil et accès rapides
+
+- Placer le bouton Menu à trois traits à gauche du symbole SS DROPSHIP. Afficher le nom de la marque et la signature « Your box at the door ». Utiliser dans le prototype le symbole détouré à partir du logo fourni, avec la palette bleu, rouge, blanc et bleu nuit et des icônes Bogolan.
+- Depuis le menu, donner accès au tableau de bord, à la boutique, aux commandes, au suivi, à l’entrepôt, au Wallet et à l’aide. Sur téléphone, proposer aussi une barre de navigation basse.
+- Proposer une recherche par produit ou référence et un accès au parcours de recherche par image. Dans le prototype, la recherche texte filtre le catalogue d’exemple par nom ou catégorie. Associer les références et brancher l’analyse d’images restent des travaux d’intégration.
+- Présenter les catégories, la bannière d’achat international, les produits à découvrir, le suivi et le devis express. Une carte produit ouvre la fiche correspondante. L’ajout au panier reprend le produit et la quantité choisis. Les prix et les articles affichés servent à la démonstration.
+- Sur ordinateur, placer les raccourcis d’expédition à côté de la bannière. Sur téléphone, présenter les catégories sur une rangée défilante et les produits en grille à deux colonnes. La tablette utilise la mise en page intermédiaire.
+
+### 16.2 Aperçus et édition
+
+- L’accueil est accessible depuis le site et l’application web. L’aperçu interactif propose un cadre d’ordinateur de 1 280 × 800 px et un cadre de téléphone de 390 × 844 px. Le changement de cadre conserve la page affichée. La capture tablette illustre le rendu responsive à 820 px.
+- Le bouton « Modifier » permet d’éditer les textes encadrés et les couleurs du prototype. Les modifications sont conservées dans le navigateur. « Ouvrir sans cadre » ouvre la page en cours.
+- Critères vérifiés dans le navigateur : ouverture et fermeture du menu, filtre par catégorie, recherche texte, ouverture de la fiche et ajout du produit au panier. L’aperçu conserve la navigation et l’édition lors du passage d’un cadre à l’autre.
+
+### 16.3 Inscription et connexion
+
+- À l’inscription, demander un nom d’utilisateur ou pseudo unique, un mot de passe et sa confirmation. Une inscription réussie ouvre immédiatement le tableau de bord.
+- Pour se reconnecter, utiliser le pseudo et le mot de passe. La connexion accepte les variations de casse du pseudo et refuse un mot de passe incorrect. Vérification préalable par SMS ou e-mail non requise pour entrer. Le délai de dix jours et les règles relatives aux opérations sensibles restent des exigences de production.
+- Le prototype conserve les comptes côté serveur dans SQLite, hache les mots de passe et utilise un cookie de session HttpOnly. L’inscription, la déconnexion, la reconnexion, le refus d’un mot de passe incorrect et la persistance de la session après actualisation ont été testés.
+- Les paiements, le suivi par un transporteur, l’envoi de SMS et d’e-mails, la récupération du mot de passe et la vérification effective des contacts restent à connecter. Le panier et les brouillons du prototype sont stockés dans le navigateur.
+
+### 16.4 Captures du nouvel accueil
+
+[Téléphone](../../design/mockups/accueil-2026-12-05/accueil-telephone.jpg) · [Tablette](../../design/mockups/accueil-2026-12-05/accueil-tablette.jpg) · [Ordinateur](../../design/mockups/accueil-2026-12-05/accueil-ordinateur.jpg)
+
+### 16.5 Champs obligatoires et aperçu d’un produit par lien
+
+- Marquer les champs obligatoires par un astérisque, afficher une aide en français et bloquer la soumission d’un formulaire incomplet. La validation du navigateur signale le champ à corriger. Dans les parcours à étapes, afficher l’action suivante après la validation de l’étape en cours.
+- Dans « Recherche par lien » et « Commande directe », afficher « Coller » à côté du champ URL. Si le navigateur refuse l’accès au presse-papiers, placer le focus dans le champ et indiquer comment coller manuellement. Un lien saisi dans la recherche d’accueil dirige vers le parcours d’import.
+- « Rechercher » interroge Microlink via le serveur. Pour une fiche publique prise en charge, afficher le titre, l’image et la description disponibles, le prix lorsqu’il est détecté, et un lien vers la page marchande. L’écran de commande conserve l’URL recherchée. En cas d’échec de l’aperçu, proposer une demande manuelle. Les boutiques qui bloquent la récupération ou demandent une connexion peuvent ne fournir aucun aperçu.
+- Accepter les liens publics HTTP et HTTPS. Le serveur vérifie l’adresse et contacte l’API Microlink. Les données restent indicatives et doivent être confirmées sur le site marchand. La connexion à Microlink ne déclenche aucun achat.
+
+[Documentation Microlink](https://microlink.io/docs/api/getting-started/overview)
