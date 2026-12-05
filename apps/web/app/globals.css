@@ -368,3 +368,69 @@ h3 {
   cursor: pointer;
   font-weight: 700;
 }
+
+/* Fret v1 : une colonne sur téléphone, deux champs sur tablette et un récapitulatif à côté sur ordinateur. */
+.fret-disposition,
+.fret-champs {
+  display: grid;
+  gap: var(--ss-espace-l);
+  grid-template-columns: minmax(0, 1fr);
+}
+.fret-disposition {
+  align-items: start;
+}
+.fret fieldset {
+  border: 1px solid var(--ss-bordure);
+  border-radius: var(--ss-rayon-s);
+  min-width: 0;
+  margin: 0 0 var(--ss-espace-l);
+  padding: var(--ss-espace-m);
+}
+.fret legend {
+  font-weight: 700;
+  padding-inline: var(--ss-espace-s);
+}
+.fret label {
+  display: grid;
+  min-width: 0;
+  gap: var(--ss-espace-s);
+}
+.fret input,
+.fret select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--ss-espace-s);
+  border: 1px solid var(--ss-bordure);
+  border-radius: var(--ss-rayon-s);
+  background: var(--ss-blanc);
+  color: inherit;
+  font: inherit;
+}
+.fret .bouton {
+  max-width: 100%;
+  white-space: normal;
+}
+.fret-totaux {
+  display: grid;
+  gap: var(--ss-espace-s);
+}
+.fret-totaux dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.fret [aria-live] p {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 600px) {
+  .fret-champs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .fret-disposition {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
