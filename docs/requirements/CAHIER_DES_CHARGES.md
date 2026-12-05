@@ -19,7 +19,7 @@ Produits : électronique, informatique, jeux vidéo, téléphones, équipements 
 
 ## 3. Connexion et création de compte
 ### 3.1 Inscription et accès immédiat — décision du 04/12/2026
-Inscription en deux étapes : nom et prénom, pseudo, pays, téléphone international (sélecteur de tous les indicatifs, sans restriction géographique), e-mail, ville, code de parrainage facultatif, puis mot de passe et confirmation. Connexion et récupération du mot de passe disponibles. Le compte est créé et le tableau de bord accessible immédiatement, sans vérification préalable des contacts. Le délai de vérification du téléphone et de l'e-mail est de 10 jours à compter de la création du compte, calculé côté serveur. Si l'e-mail n'est pas renseigné à l'inscription, permettre son ajout avant l'échéance. Le tableau de bord affiche les statuts séparés, le délai restant et les actions de vérification ou de report. Le traitement des comptes non vérifiés après échéance reste à arbitrer ; ne pas supprimer automatiquement les comptes.
+Inscription en deux étapes : nom et prénom, pseudo, pays, téléphone international (sélecteur de tous les indicatifs, sans restriction géographique), e-mail, ville, code de parrainage facultatif, puis mot de passe et confirmation. Connexion par pseudo et mot de passe. Récupération du mot de passe prévue. Le compte est créé et le tableau de bord accessible immédiatement, sans vérification préalable des contacts. Le délai de vérification du téléphone et de l'e-mail est de 10 jours à compter de la création du compte, calculé côté serveur. Si l'e-mail n'est pas renseigné à l'inscription, permettre son ajout avant l'échéance. Le tableau de bord affiche les statuts séparés, le délai restant et les actions de vérification ou de report. Le traitement des comptes non vérifiés après échéance reste à arbitrer ; ne pas supprimer automatiquement les comptes.
 
 ### 3.2 Vérification OTP par SMS et e-mail
 - SS DROPSHIP déclenche depuis son backend l'envoi d'un code au numéro international ou à l'adresse e-mail choisis par le titulaire, via des prestataires configurables. Le back-office autorisé peut déclencher un nouvel envoi, sans accéder au code. Les expéditeurs et la disponibilité réelle des prestataires par pays restent à valider.
@@ -123,3 +123,32 @@ Source publique : https://www.sd-aircargo.com/ . Extensions candidates à compar
 - Identité officielle fournie par Sidi : bleu, rouge, blanc et noir ; intégrer le logo de marque sans remplacer les icônes fonctionnelles Bogolan. Survol, appui et focus doivent rester lisibles et ne pas déplacer les commandes.
 - « Mes commandes » : ne pas afficher le titre dans la barre supérieure de l’écran montré ; préserver l’accès aux commandes, aux onglets et à la recherche.
 - **En-tête Boutique — demandé et livré, aperçu à valider (04/12/2026, version 64).** Sur téléphone, tablette et ordinateur, retirer le bandeau principal et les trois raccourcis barrés (Chat, Panier, Tous les écrans) en haut de Boutique. Conserver le logo, le bouton Menu, les catégories, le chat flottant et les autres accès. Menu testé sur ordinateur ; affichage contrôlé dans les trois formats. [Aperçu Boutique](https://ss-dropship-suivi-20-50.sidisone1.chatgpt.site/apercu-appareils.html?format=mobile&presentation=site#51).
+
+## 16. Incrément du 5 décembre 2026 — accueil responsive et connexion par pseudo
+
+Cette section consigne les changements demandés pour l’accueil et les résultats du prototype. Les validations du 4 décembre restent l’historique de la maquette précédente. Le nouvel accueil et les cadres d’aperçu sont à valider visuellement.
+
+### 16.1 Accueil et accès rapides
+
+- Placer le bouton Menu à trois traits à gauche du symbole SS DROPSHIP. Afficher le nom de la marque et la signature « Your box at the door ». Utiliser dans le prototype le symbole détouré à partir du logo fourni, avec la palette bleu, rouge, blanc et bleu nuit et des icônes Bogolan.
+- Depuis le menu, donner accès au tableau de bord, à la boutique, aux commandes, au suivi, à l’entrepôt, au Wallet et à l’aide. Sur téléphone, proposer aussi une barre de navigation basse.
+- Proposer une recherche par produit ou référence et un accès au parcours de recherche par image. Dans le prototype, la recherche texte filtre le catalogue d’exemple par nom ou catégorie. Associer les références et brancher l’analyse d’images restent des travaux d’intégration.
+- Présenter les catégories, la bannière d’achat international, les produits à découvrir, le suivi et le devis express. Une carte produit ouvre la fiche correspondante. L’ajout au panier reprend le produit et la quantité choisis. Les prix et les articles affichés servent à la démonstration.
+- Sur ordinateur, placer les raccourcis d’expédition à côté de la bannière. Sur téléphone, présenter les catégories sur une rangée défilante et les produits en grille à deux colonnes. La tablette utilise la mise en page intermédiaire.
+
+### 16.2 Aperçus et édition
+
+- L’accueil est accessible depuis le site et l’application web. L’aperçu interactif propose un cadre d’ordinateur de 1 280 × 800 px et un cadre de téléphone de 390 × 844 px. Le changement de cadre conserve la page affichée. La capture tablette illustre le rendu responsive à 820 px.
+- Le bouton « Modifier » permet d’éditer les textes encadrés et les couleurs du prototype. Les modifications sont conservées dans le navigateur. « Ouvrir sans cadre » ouvre la page en cours.
+- Critères vérifiés dans le navigateur : ouverture et fermeture du menu, filtre par catégorie, recherche texte, ouverture de la fiche et ajout du produit au panier. L’aperçu conserve la navigation et l’édition lors du passage d’un cadre à l’autre.
+
+### 16.3 Inscription et connexion
+
+- À l’inscription, demander un nom d’utilisateur ou pseudo unique, un mot de passe et sa confirmation. Une inscription réussie ouvre immédiatement le tableau de bord.
+- Pour se reconnecter, utiliser le pseudo et le mot de passe. La connexion accepte les variations de casse du pseudo et refuse un mot de passe incorrect. Vérification préalable par SMS ou e-mail non requise pour entrer. Le délai de dix jours et les règles relatives aux opérations sensibles restent des exigences de production.
+- Le prototype conserve les comptes côté serveur dans SQLite, hache les mots de passe et utilise un cookie de session HttpOnly. L’inscription, la déconnexion, la reconnexion, le refus d’un mot de passe incorrect et la persistance de la session après actualisation ont été testés.
+- Les paiements, le suivi par un transporteur, l’envoi de SMS et d’e-mails, la récupération du mot de passe et la vérification effective des contacts restent à connecter. Le panier et les brouillons du prototype sont stockés dans le navigateur.
+
+### 16.4 Captures du nouvel accueil
+
+[Téléphone](../../design/mockups/accueil-2026-12-05/accueil-telephone.jpg) · [Tablette](../../design/mockups/accueil-2026-12-05/accueil-tablette.jpg) · [Ordinateur](../../design/mockups/accueil-2026-12-05/accueil-ordinateur.jpg)
