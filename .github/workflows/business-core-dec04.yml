@@ -1,0 +1,16 @@
+name: Business core regression
+on:
+  pull_request:
+  push:
+    branches: [feature/business-core-dec04]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/business-core-dec04.test.mjs
